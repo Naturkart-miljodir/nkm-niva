@@ -127,12 +127,6 @@ direct datasets) and [`figures/classify_rules_samlet.png`](./figures/classify_ru
 pixi run pytest
 ```
 
-
-
-## Documentation
-
-_Provide details about documentation here or refer to the /docs directory._
-
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
