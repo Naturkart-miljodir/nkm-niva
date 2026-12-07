@@ -1,8 +1,21 @@
-# marint-naturkart-niva
+# Marine Nature Mapping (Marint Naturkart)
 
-Code for the marine nature mapping project (Marint Naturkart) 2025–2026: NiN 3.0 main types
-(hovedtyper) for the Norwegian coast, built from prediktiv modellering basert på miljøvariabler and
-satellittdata, combined with directly mapped datasets.
+This repository contains code for the marine nature mapping project "Marint Naturkart" (2025–2027).
+
+Predictive modelling based on environmental variables, drone and satellite data, together with directly mapped datasets, is used to classify marine nature types at the main type level according to [NiN 3.0](https://artsdatabanken.no/naturtyper/natur-i-norge/NIN-3.0-T-C-PE-NA-MB-NA-M).
+
+### Related repositories
+
+- **[github.com/naturkart-miljodir/nkm-seabee-ai](https://github.com/Naturkart-miljodir/nkm-seabee-ai)**: AI-based semantic segmentation of drone imagery to produce habitat maps used as training data for satellite-based habitat mapping.
+- **[github.com/naturkart-miljodir/nkm-fieldgeo](https://github.com/naturkart-miljodir/fieldgeo)**: Satellite-based habitat mapping using drone-derived training data. The resulting habitat maps are used as input to the marine nature type models in this repository to classify marine nature types according to the NiN 3.0 main type typology.
+
+### Releases
+
+#### v1.0.0 – Marint Naturkart 2026
+
+- **Delivery date:** December 2026
+- **Code delivery:** [GitHub Release v1.0.0](https://github.com/Naturkart-miljodir/nkm-niva/releases/tag/v1.0.0)
+- **Report and Data delivery:** [Report and the marine nature map (Marint Naturkart)](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/)
 
 ## Setup
 
