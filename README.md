@@ -7,7 +7,7 @@ Predictive modelling based on environmental variables, drone and satellite data,
 ### Related repositories
 
 - **[github.com/naturkart-miljodir/nkm-seabee-ai](https://github.com/Naturkart-miljodir/nkm-seabee-ai)**: AI-based semantic segmentation of drone imagery to produce habitat maps used as training data for satellite-based habitat mapping.
-- **[github.com/naturkart-miljodir/nkm-fieldgeo](https://github.com/naturkart-miljodir/fieldgeo)**: Satellite-based habitat mapping using drone-derived training data. The resulting habitat maps are used as input to the marine nature type models in this repository to classify marine nature types according to the NiN 3.0 main type typology.
+- **[github.com/naturkart-miljodir/nk-fieldgeo](https://github.com/naturkart-miljodir/nk-fieldgeo)**: Satellite-based habitat mapping using drone-derived training data. The resulting habitat maps are used as input to the marine nature type models in this repository to classify marine nature types according to the NiN 3.0 main type typology.
 
 ### Releases
 
