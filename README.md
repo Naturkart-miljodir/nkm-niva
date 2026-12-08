@@ -19,113 +19,81 @@ Predictive modelling based on environmental variables, drone and satellite data,
 
 ## Resulting Products
 
-_List the main resulting datasetts, applications, or other products resulting from this project._
+Delivered by [`scripts/deliver_to_mdir.sh`](./scripts/deliver_to_mdir.sh), all in EPSG:25833. The GeoPackages are made in [`06_final_datasets`](./notebooks/06_final_datasets.ipynb); the GeoTIFFs are the input rasters of the niche model (03a/03b).
 
-| Product | Description | URL |
+| Product | Description | Produced by |
 | ------- | ----------- | --- |
-|         |             |     |
+| `nkm-nin-hovedtyper_norge_2026_25833.gpkg` | NiN 3.0 main types, split along the EEA 1 km grid, with classification method and uncertainty attributes; QGIS styles in `tegneregler/` | [`06_final_datasets.ipynb`](./notebooks/06_final_datasets.ipynb) |
+| `nkm-utbredelsesmodell_norge_2026_25833.gpkg` | Niche (distribution) model with a `statistikk` table of substrate model quality | [`06_final_datasets.ipynb`](./notebooks/06_final_datasets.ipynb) |
+| `nkm-direkte-datasett_norge_2026_25833.gpkg` | Source datasets of the directly mapped types, one layer per main type code | [`06_final_datasets.ipynb`](./notebooks/06_final_datasets.ipynb) |
+| `nkm-utbredelsesmodell-bunntype_norge_2026_25833.tif` | Bottom type (hard/soft) from the substrate model | [`04_postprocess.ipynb`](./notebooks/01_substrat/04_postprocess.ipynb) |
+| `nkm-utbredelsesmodell-bunntype-sannsynlighet_norge_2026_25833.tif` | Calibrated probability per bottom type class (soft, mixed, hard), one band each | [`03_predict.ipynb`](./notebooks/01_substrat/03_predict.ipynb) |
+| `nkm-utbredelsesmodell-salinitet-overflate_norge_2026_25833.tif` | Mean surface salinity, 50 m grid | [`sources.py`](./mnk/sources.py) |
+| `nkm-utbredelsesmodell-brakkvann_norge_2026_25833.tif` | Brackish water mask from mean surface salinity | [`sources.py`](./mnk/sources.py) |
+| `nkm-utbredelsesmodell-lyssone_norge_2026_25833.tif` | Light zone (euphotic/aphotic) from KD490 2020–2025 and depth | [`02_light_attenuation.ipynb`](./notebooks/02_light_attenuation.ipynb) |
+| `nkm-utbredelsesmodell-lyssvekking-kd490_norge_2026_25833.tif` | Light attenuation, mean KD490 2020–2025 | [`02_light_attenuation.ipynb`](./notebooks/02_light_attenuation.ipynb) |
+| `nkm-utbredelsesmodell-dybde_norge_2026_25833.tif` | Depth (m), 50 m depth model with gaps filled | [`03_predict.ipynb`](./notebooks/01_substrat/03_predict.ipynb) |
 
 ### Visualization
 
-Results at [terriamap.p.niva.no](https://terriamap.p.niva.no/#share=g-229f04a9b2a27b860cd97ef09deca052).
+Preliminary results at [terriamap.p.niva.no](https://terriamap.p.niva.no/#share=g-229f04a9b2a27b860cd97ef09deca052).
 
 ## Repository Structure
 
-_Provide an overview of the repository structure here._
-
 ```text
-nk-template/
-├── src/
+nkm-niva/
+├── figures/                 # Classification rule diagram and substrate model figures
+├── geoserver-access/        # Examples for downloading rasters from GeoServer WCS (Python, R)
+├── mnk/                     # Python package used by the notebooks
+│   ├── rules.py             # Classification rules for the NiN main types
+│   └── substrat/            # Substrate model: labelling, features, training, evaluation
+├── model/                   # Trained substrate classifier and calibrators
+├── notebooks/
+│   ├── 01_substrat/         # Substrate model: labelling, training, prediction, validation
+│   ├── 02_light_attenuation.ipynb       # Photic zone from KD490
+│   ├── 03a_nisjemodell_raster.ipynb     # Niche model raster
+│   ├── 03b_nisjemodell_vector.ipynb     # Niche model polygons (nkm-utbredelsesmodell)
+│   ├── 04_combine_remote_sensing_habitat.ipynb  # Combines satellite habitat maps with the niche model
+│   ├── 05_combine_direct.ipynb          # Applies directly mapped datasets (ungridded map)
+│   ├── 06_final_datasets.ipynb          # Delivered datasets
+│   └── scratch/             # Exploratory notebooks, not part of the pipeline
+├── scripts/                 # Diagram, style, PMTiles and delivery scripts
+├── stylesheets/             # QGIS styles (.qml) for the products
+├── tests/                   # pytest tests
+├── pyproject.toml           # Package and pixi environment definition
+├── pixi.lock
 ├── LICENSE
 └── README.md
 ```
 
+Each notebook has a pixi task that runs it with papermill (see `[tool.pixi.tasks]` in `pyproject.toml`); `pixi run rerun-from-raster` runs 03a through 06. `pixi run classify-rules` renders the rules in [`mnk/rules.py`](./mnk/rules.py) to [`figures/classify_rules.md`](./figures/classify_rules.md).
+
 ## Prerequisites
 
-_Document all prerequisites needed to run the analysis and reproduce the results. Complete the relevant sections below and remove any sections that do not apply._
+The notebooks read inputs from and write results to `gs://niva-geodata/MarintNaturKart/`, so they can be run from any machine with access to the bucket. The results in the bucket are work in progress; the delivered datasets are listed under [Resulting Products](#resulting-products).
 
 - **Hardware:**
-  - **OS:** [name, version/build]
-  - **Memory (RAM):** [total GB, speed]
-  - **CPU:** [model, total cores/threads]
-  - **GPU:** [model, VRAM, driver/CUDA]
-  - **Storage:** [type, size]
-  - **Performance:** _Preferably specify expected runtime or benchmark tests for the analyses._
+  - **OS:** Linux, Windows or macOS (pixi platforms `linux-64`, `win-64`, `osx-64`, `osx-arm64`); developed on Linux
+  - **Memory (RAM):** ~240 GB for substrate training (`01_substrat/02_modelling`); up to ~60 GB for `04_combine_remote_sensing_habitat`; 32 GB for the other notebooks
+  - **CPU:** 8 cores are usually sufficient
+  - **GPU:** Not required
 - **Runtime environment:**
-  - **Container:** _Dockerfile, docker compose, and other relevant config files._
-  - **Local PC:** _OS and version/build, key system dependencies (e.g., GDAL), and any other dependencies required by Python/R packages._
-  - **Databricks:** _Databricks Runtime version, any cluster init scripts, or policy requirements._
-  - **Other runtime environments:** _Describe relevant configurations and system requirements._
+  - **Local PC or JupyterHub:** run notebooks with `pixi run <task>`, or install a Jupyter kernel with the pixi PROJ/GDAL paths using `pixi run install-kernel`.
 - **Software:**
-  - [Software (version ≥ x.x)]
-  - _Document all required software dependencies and versions (QGIS, ArcGIS Pro, E-cognition, FME, etc.)._
+  - [pixi](https://pixi.prefix.dev/latest/installation/)
+  - GDAL ≥ 3.12.2 with Parquet support, and GRASS ≥ 8 (installed by pixi from conda-forge)
+  - QGIS for the styled GeoPackages (optional)
 - **AI tools:**
-  - [AI tool (model + version ≥ x.x)]
-  - _Document all AI tools and versions used (ChatGPT, Claude, etc.)._
-  - _Include all relevant instruction files (e.g., `AGENTS.md` or `CLAUDE.md`) in the repository._
-  - _Briefly describe how the AI tools were used (e.g., documentation, analysis, code generation)._
+  - Claude Opus 4.8 and Claude Opus 5.5 via [goose](https://github.com/block/goose), used for code generation and documentation in the later parts of the project.
 - **Programming languages:**
-  - [Programming language (version ≥ x.x)]
-  - _Document all programming languages and versions used (Python, R, SQL, etc.)._
+  - Python (≥ 3.10, < 3.15)
 - **Analysis environment definition:**
-  - All required packages, dependencies, and versions must be specified in an environment file stored in the repository.
-  - The environment file must be sufficient to recreate the analysis environment without manual installation or manual package/version specification.
-  - `renv.lock` (_recommended for R_), `pyproject.toml` (_recommended for Python_), `environment.yml`, `pixi.toml`, or `requirements.txt`.
+  - `pyproject.toml` and `pixi.lock` define the full environment:
 
-  **R environment:**
-  - We recommend using `renv` to manage packages and dependencies.
-  - Any system dependencies required to build or run packages (e.g., GDAL, PROJ, and GEOS for geospatial packages) must be documented.
-  - If installing system dependencies requires dedicated commands, we recommend including a script (e.g., `.sh`) that documents the installation steps.
-  - R version must be >4.4.
-
-  **Python environment:**
-  - We recommend using `uv` as the package manager and defining the environment in `pyproject.toml`.
-  - If conda support is required, we recommend using `pixi`.
-  - See the [uv-demo](https://github.com/miljodirektoratet/uv-demo) repository for recommended practices for Python development and reproducible environments.
-  - Python version must be >3.11.
-
-  **ArcPy environment:**
-  - For analyses using ArcPy, ArcGIS Pro's conda environment is recommended.
-  - The environment should be exported to an `environment.yml` file stored in the repository.
-  - See [gis-utils-public](https://github.com/miljodirektoratet/gis-utils-public) for recommended practices for ArcPy development and reproducible environments.
-
-## Setup
-
-Install the environment with [pixi](https://pixi.prefix.dev/latest/installation/) and log in to
-Google Cloud; inputs and results are on `gs://niva-geodata/MarintNaturKart/`.
-
-```bash
-pixi install
-pixi run install-kernel   # Jupyter kernel with the pixi PROJ/GDAL paths (JupyterHub)
-```
-
-## Pipeline
-
-Each notebook has a pixi task that runs it with papermill.
-
-| Step | Notebook | Task | Output |
-| --- | --- | --- | --- |
-| 01 | [`01_substrat/`](./notebooks/01_substrat/) | `labelling`, `modelling`, `predict`, `postprocess`, `validate` | Substrate (bunntype) raster and probabilities |
-| 02 | [`02_light_attenuation`](./notebooks/02_light_attenuation.ipynb) | – | Photic zone from KD490 |
-| 03a | [`03a_nisjemodell_raster`](./notebooks/03a_nisjemodell_raster.ipynb) | `nisjemodell-raster` | Niche model polygons |
-| 03b | [`03b_nisjemodell_vector`](./notebooks/03b_nisjemodell_vector.ipynb) | `nisjemodell-vector` | `nkm-utbredelsesmodell` |
-| 04 | [`04_combine_remote_sensing_habitat`](./notebooks/04_combine_remote_sensing_habitat.ipynb) | `combine-remote-sensing` | Marint naturkart where SeaBee habitat classes modelled by FieldGeo from satellite imagery are combined with nkm-utbredeksemodell|
-| 05 | [`05_combine_direct`](./notebooks/05_combine_direct.ipynb) | `combine-direct` | `marint-naturkart-ungridded` |
-| 06 | [`06_final_datasets`](./notebooks/06_final_datasets.ipynb) | `final-datasets` | `nkm-nin-hovedtyper` (EEA 1 km grid), GeoPackages |
-
-`rerun-from-raster` and `rerun-from-vector` run 03a/03b through 06.
-
-## Classification rules
-
-The rules are defined in [`mnk/rules.py`](./mnk/rules.py). `pixi run classify-rules` draws them as a
-decision tree in [`figures/classify_rules.md`](./figures/classify_rules.md) (Mermaid, with a table of the
-direct datasets) and [`figures/classify_rules_samlet.png`](./figures/classify_rules_samlet.png).
-
-## Tests
-
-```bash
-pixi run pytest
-```
+    ```bash
+    pixi install
+    pixi run pytest
+    ```
 
 ## License
 
