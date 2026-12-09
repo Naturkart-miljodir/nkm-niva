@@ -10047,7 +10047,7 @@ packages:
 - pypi: ./
   name: mnk
   version: 0.1.0
-  sha256: 19134cc34786fe97fd2d8690364d3e63a187ea45a4e167d3b8d46e18050e22bc
+  sha256: 1bbc649f27fa7bf8f947f9a50332631efa5d688c2748a9ddae4c831102478d8b
   requires_dist:
   - geoalchemy2>=0.18.1
   - geopandas>=1.1.2

@@ -70,7 +70,7 @@ Each notebook has a pixi task that runs it with papermill (see `[tool.pixi.tasks
 
 ## Prerequisites
 
-The notebooks read inputs from and write results to `gs://niva-geodata/MarintNaturKart/`, so they can be run from any machine with access to the bucket. The results in the bucket are work in progress; the delivered datasets are listed under [Resulting Products](#resulting-products).
+The notebooks read inputs from and write results to `gs://niva-geodata/MarintNaturKart/`, so they can be run from any machine with access to the bucket. The bucket is private: log in with `gcloud auth login` (or `gcloud auth application-default login`) before running; [`mnk/gcs.py`](./mnk/gcs.py) passes the credentials to GDAL and pyarrow on `import mnk`. On a Google Cloud VM the VM's service account is used. The results in the bucket are work in progress; the delivered datasets are listed under [Resulting Products](#resulting-products).
 
 - **Hardware:**
   - **OS:** Linux, Windows or macOS (pixi platforms `linux-64`, `win-64`, `osx-64`, `osx-arm64`); developed on Linux

@@ -1,5 +1,3 @@
-import rasterio as rio
-
 from mnk.substrat import evaluation, features, interpolate, labelling, plot, utils, training
 
 __all__ = [
@@ -11,5 +9,3 @@ __all__ = [
     "training",
     "evaluation",
 ]
-
-rio.Env(GS_NO_SIGN_REQUEST="YES").__enter__()
