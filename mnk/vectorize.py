@@ -35,7 +35,7 @@ SMOOTH_THRESHOLD: float = 25.0
 
 # Norwegian baseline + 1 nautical mile boundary used to clip marine products.
 GRUNNLINJE_URL: str = (
-    "/vsicurl/https://storage.googleapis.com/niva-geodata/"
+    "/vsigs/niva-geodata/"
     "MarintNaturKart/aux/grunnlinje_1nautisk.gpkg"
 )
 

@@ -61,3 +61,21 @@ def configure() -> Path | None:
         os.environ.setdefault("GS_OAUTH2_CLIENT_ID", creds["client_id"])
         os.environ.setdefault("GS_OAUTH2_CLIENT_SECRET", creds["client_secret"])
     return path
+
+
+def read_bytes(url: str) -> bytes:
+    """Read a whole ``gs://`` object through GDAL's ``/vsigs/``.
+
+    pyarrow's GCS client fails on some non-Parquet objects (curl error 81), GDAL does not.
+    """
+    from osgeo import gdal
+
+    path = url.replace("gs://", "/vsigs/", 1)
+    size = gdal.VSIStatL(path).size
+    f = gdal.VSIFOpenL(path, "rb")
+    if f is None:
+        raise FileNotFoundError(url)
+    try:
+        return gdal.VSIFReadL(1, size, f)
+    finally:
+        gdal.VSIFCloseL(f)

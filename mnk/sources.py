@@ -43,7 +43,7 @@ REGIONS = {
 
 def dem_data():
     dem = xdem.DEM(
-        rio.open("https://storage.googleapis.com/niva-geodata/MarintNaturKart/input/kartverket/dem50_norge.tif")
+        rio.open("gs://niva-geodata/MarintNaturKart/input/kartverket/dem50_norge.tif")
     )
     return dem
 
