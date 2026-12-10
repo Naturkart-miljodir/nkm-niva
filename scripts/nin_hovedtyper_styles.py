@@ -136,8 +136,8 @@ STYLES: dict[str, dict] = {
             ("", NA_HOVEDTYPE, NA_GREY),
         ],
     },
-    "nkm_lys": {
-        "about": "Light axis, k_nkm_lys codes.",
+    "nkm_lm-dl": {
+        "about": "Light axis, k_nkm_lm-dl codes.",
         "categories": [
             ("0abcde", "Eufotisk (0abcde)", HT["NA-MA05"]),
             ("y", "Afotisk (y)", HT["NA-MA06"]),
@@ -155,7 +155,7 @@ STYLES: dict[str, dict] = {
     "nkm_lm-dk": {
         "about": "Substrate axis, k_nkm_lm-dk codes.",
         "categories": [
-            ("EFGY", "Fastbunn (EFGY)", FAST),
+            ("EFGH", "Fastbunn (EFGH)", FAST),
             ("0ABCD", "Løsbunn (0ABCD)", SEDIMENT),
             ("", "uklassifisert (NA)", NA_GREY),
         ],

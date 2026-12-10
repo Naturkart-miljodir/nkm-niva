@@ -50,7 +50,7 @@ def test_axis_tokens_round_trip():
 
 
 def test_axis_tokens_unknown_code_is_na():
-    df = pd.DataFrame({LYS: ["bogus"], SAL: ["fgh"], SUB: ["EFGY"], TF: ["LM-TV_0"]})
+    df = pd.DataFrame({LYS: ["bogus"], SAL: ["fgh"], SUB: ["EFGH"], TF: ["LM-TV_0"]})
     assert pd.isna(A.axis_tokens(df).loc[0, "lys"])
 
 

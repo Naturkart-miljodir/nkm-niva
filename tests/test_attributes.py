@@ -29,7 +29,16 @@ def test_update_datamodel_renames_and_recodes():
     assert "datakilde" not in out
     assert list(out.columns) == [*NKM_COLS, "nkm_prosess", "geometry"]
     assert out.iloc[0][NKM_COLS].tolist() == ["0abcde", "abcde", "0ABCD", "LM-TV_abcdefgh"]
-    assert out.iloc[1][NKM_COLS].tolist() == ["y", "fgh", "EFGY", "LM-TV_0"]
+    assert out.iloc[1][NKM_COLS].tolist() == ["y", "fgh", "EFGH", "LM-TV_0"]
+
+
+def test_update_datamodel_converts_2026_delivery():
+    gdf = gpd.GeoDataFrame(
+        {"nkm_lys": ["0abcde"], R.COL_SUBSTRAT: ["EFGY"]}, geometry=[box(0, 0, 1, 1)], crs="EPSG:25833"
+    )
+    out = update_datamodel(gdf)
+    assert "nkm_lys" not in out
+    assert out.iloc[0][[R.COL_LYS, R.COL_SUBSTRAT]].tolist() == [R.NKM_LYS["eufotisk"], "EFGH"]
 
 
 def test_update_datamodel_is_idempotent():

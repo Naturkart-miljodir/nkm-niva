@@ -374,7 +374,7 @@ Zoom med musehjul, dra for å panorere, søk for å utheve noder.
     <button id="fit" title="Tilpass">⤢</button>
     <button id="in">+</button>
     <button id="out">−</button>
-    <input id="q" placeholder="Søk, f.eks. NA-MC08, nkm_lys, SEDIMENT">
+    <input id="q" placeholder="Søk, f.eks. NA-MC08, nkm_lm-dl, SEDIMENT">
     <span id="info">__STAMP__</span>
   </div>
   <div id="view"><div id="stage">__SVG__</div></div>

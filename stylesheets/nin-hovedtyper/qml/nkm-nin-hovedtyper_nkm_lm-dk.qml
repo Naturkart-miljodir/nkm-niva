@@ -7,7 +7,7 @@
 <qgis version="3.34" styleCategories="Symbology" simplifyLocal="1" simplifyAlgorithm="0" simplifyDrawingHints="1" simplifyDrawingTol="1" simplifyMaxScale="1" readOnly="0" maxScale="0" minScale="1e+08">
   <renderer-v2 type="categorizedSymbol" forceraster="0" symbollevels="0" enableorderby="0" attr="nkm_lm-dk" referencescale="-1">
     <categories>
-      <category value="EFGY" symbol="0" label="Fastbunn (EFGY)" type="string" render="true"/>
+      <category value="EFGH" symbol="0" label="Fastbunn (EFGH)" type="string" render="true"/>
       <category value="0ABCD" symbol="1" label="Løsbunn (0ABCD)" type="string" render="true"/>
       <category value="" symbol="2" label="uklassifisert (NA)" type="string" render="true"/>
     </categories>

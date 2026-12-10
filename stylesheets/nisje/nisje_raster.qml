@@ -4,7 +4,7 @@
   Each nin_int value is colored by its NiN hovedtype (nin_kode_fkid) using the official
   k_hovedtype.hex colors from datamodell_silver_nin_flate_NK.xlsx. Several nin_int values
   share one NiN code (e.g. 1/5/6 = NA-MC04, 9/10 = NA-MC02) and therefore share its color;
-  they differ only in the separate nkm_lys/nkm_salinitet/nkm_toerfall axes.
+  they differ only in the separate nkm_lm-dl/nkm_lm-sa/nkm_lm-tv axes.
 
   Official hex (k_hovedtype): MA01 #B2B2B2, MA03 #666666, MA05 #ACF5D5, MA06 #5BA89E,
   MC01 #8C6BB1, MC02 #9E9AC8, MC04 #C7E9C0.

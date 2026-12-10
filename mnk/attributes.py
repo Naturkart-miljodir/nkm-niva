@@ -123,6 +123,7 @@ DATAMODEL_UPDATE: dict[str, dict] = {
         R.COL_SUBSTRAT: {
             "fastbunn": R.NKM_SUBSTRAT["fast"],
             "loesbunn": R.NKM_SUBSTRAT["løst"],
+            "EFGY": R.NKM_SUBSTRAT["fast"],
         },
         R.COL_TOERFALL: {
             "toerfall": R.NKM_TOERFALL["innenfor"],

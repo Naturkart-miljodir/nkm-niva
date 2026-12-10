@@ -226,9 +226,9 @@ def classify_seabee(
 
 
 NKM: dict[str, tuple[str, dict[str, str]]] = {
-    "lys":       ("nkm_lys",   {"eufotisk": "0abcde", "afotisk": "y"}),
+    "lys":       ("nkm_lm-dl", {"eufotisk": "0abcde", "afotisk": "y"}),
     "salinitet": ("nkm_lm-sa", {"salt": "fgh", "brakk": "abcde"}),
-    "substrat":  ("nkm_lm-dk", {"fast": "EFGY", "løst": "0ABCD"}),
+    "substrat":  ("nkm_lm-dk", {"fast": "EFGH", "løst": "0ABCD"}),
     "toerfall":  ("nkm_lm-tv", {"innenfor": "LM-TV_abcdefgh", "utenfor": "LM-TV_0"}),
     "sa-fa":     ("nkm_sa-fa", {"alger": "ABC", "stein": "0B"}),
 }

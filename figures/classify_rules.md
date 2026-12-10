@@ -14,16 +14,16 @@ Rekkefølge (senere steg trumfer tidligere):
 
 Verdier på kantene er kodene i datasettets `nkm_*`-kolonner (forklaring i parentes).
 
-Direkte datasett setter kun `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, `metode_klassifisering`); `nkm_lys`, `nkm_lm-dk`, `nkm_lm-sa` og `nkm_lm-tv` endres ikke. nkm_* brukes kun som filter der regelen angir det. Direkte datasett trumfer NA i mulig brakkvannspoll, men `nkm_lm-sa` forblir NA der.
+Direkte datasett setter kun `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, `metode_klassifisering`); `nkm_lm-dl`, `nkm_lm-dk`, `nkm_lm-sa` og `nkm_lm-tv` endres ikke. nkm_* brukes kun som filter der regelen angir det. Direkte datasett trumfer NA i mulig brakkvannspoll, men `nkm_lm-sa` forblir NA der.
 
 ## Samlet beslutningstre
 
 ```mermaid
 flowchart TD
     subgraph NI["1. Nisjemodell (03)"]
-    n0(["Nisjemodell setter<br/>nkm_lys · nkm_lm-dk · nkm_lm-sa · nkm_lm-tv"])
+    n0(["Nisjemodell setter<br/>nkm_lm-dl · nkm_lm-dk · nkm_lm-sa · nkm_lm-tv"])
     end
-    subgraph FJ["2. Fjernmåling Field (04): erstatter nkm_lys og nkm_lm-dk, setter nkm_sa-fa"]
+    subgraph FJ["2. Fjernmåling Field (04): erstatter nkm_lm-dl og nkm_lm-dk, setter nkm_sa-fa"]
     direction TB
     n1{{"SeaBee-klasse?"}}
     n0 --> n1
@@ -31,20 +31,20 @@ flowchart TD
     n1 -->|"BEACHCAST / TERR_VEG"| n2
     n3{{"nkm_lm-sa?"}}
     n1 -->|"ANGIO"| n3
-    n4["NA-MB02<br/>Saltvanns-undervannseng<br/>nkm_lys := 0abcde,<br/>nkm_lm-dk := 0ABCD"]
+    n4["NA-MB02<br/>Saltvanns-undervannseng<br/>nkm_lm-dl := 0abcde,<br/>nkm_lm-dk := 0ABCD"]
     n3 -->|"fgh (salt)"| n4
-    n5["NA-MF01<br/>Brakkvanns-undervannseng<br/>nkm_lys := 0abcde,<br/>nkm_lm-dk := 0ABCD"]
+    n5["NA-MF01<br/>Brakkvanns-undervannseng<br/>nkm_lm-dl := 0abcde,<br/>nkm_lm-dk := 0ABCD"]
     n3 -->|"abcde (brakk)"| n5
-    n6["nkm_lm-dk := EFGY (fast)<br/>nkm_lys := 0abcde (eufotisk)<br/>nkm_sa-fa := ABC (alger)"]
+    n6["nkm_lm-dk := EFGH (fast)<br/>nkm_lm-dl := 0abcde (eufotisk)<br/>nkm_sa-fa := ABC (alger)"]
     n1 -->|"ALGAE"| n6
-    n7["nkm_lm-dk := EFGY (fast)<br/>nkm_lys := 0abcde (eufotisk)<br/>nkm_sa-fa := 0B (stein)"]
+    n7["nkm_lm-dk := EFGH (fast)<br/>nkm_lm-dl := 0abcde (eufotisk)<br/>nkm_sa-fa := 0B (stein)"]
     n1 -->|"ROCK"| n7
-    n8["nkm_lm-dk := 0ABCD (løst)<br/>nkm_lys := 0abcde (eufotisk)"]
+    n8["nkm_lm-dk := 0ABCD (løst)<br/>nkm_lm-dl := 0abcde (eufotisk)"]
     n1 -->|"SEDIMENT"| n8
-    n9["behold nisjemodellens<br/>nkm_lys og nkm_lm-dk"]
+    n9["behold nisjemodellens<br/>nkm_lm-dl og nkm_lm-dk"]
     n1 -->|"ANTHRO / DEEP / ingen fjernmåling"| n9
     end
-    n10[/"nkm_lys · nkm_lm-dk · nkm_lm-sa · nkm_lm-tv"/]
+    n10[/"nkm_lm-dl · nkm_lm-dk · nkm_lm-sa · nkm_lm-tv"/]
     n6 --> n10
     n7 --> n10
     n8 --> n10
@@ -55,8 +55,8 @@ flowchart TD
     n10 --> n11
     n12{{"nkm_lm-dk?"}}
     n11 -->|"fgh (salt)"| n12
-    n13{{"nkm_lys?"}}
-    n12 -->|"EFGY (fast)"| n13
+    n13{{"nkm_lm-dl?"}}
+    n12 -->|"EFGH (fast)"| n13
     n14{{"nkm_lm-tv?"}}
     n13 -->|"0abcde (eufotisk)"| n14
     n15["NA-MA01<br/>Fast saltvanns-<br/>fjærebeltebunn"]
@@ -65,7 +65,7 @@ flowchart TD
     n14 -->|"LM-TV_0 (utenfor)"| n16
     n17["NA-MA03<br/>Afotisk fast<br/>saltvannsbunn"]
     n13 -->|"y (afotisk)"| n17
-    n18{{"nkm_lys?"}}
+    n18{{"nkm_lm-dl?"}}
     n12 -->|"0ABCD (løst)"| n18
     n19{{"nkm_lm-tv?"}}
     n18 -->|"0abcde (eufotisk)"| n19
@@ -77,8 +77,8 @@ flowchart TD
     n18 -->|"y (afotisk)"| n22
     n23{{"nkm_lm-dk?"}}
     n11 -->|"abcde (brakk)"| n23
-    n24{{"nkm_lys?"}}
-    n23 -->|"EFGY (fast)"| n24
+    n24{{"nkm_lm-dl?"}}
+    n23 -->|"EFGH (fast)"| n24
     n25{{"nkm_lm-tv?"}}
     n24 -->|"0abcde (eufotisk)"| n25
     n26["NA-MC01<br/>Fast brakkvanns-<br/>fjærebeltebunn"]
@@ -98,7 +98,7 @@ flowchart TD
     n30{{"Innenfor mulig<br/>brakkvannspoll/vann<br/>(ukjent<br/>salinitet)?"}}
     n31["NiN-type = NA<br/>nkm_lm-sa = NA<br/>usikkerhet<br/>salinitet = NA"]
     n30 -->|"ja"| n31
-    n32{{"Innenfor Marine<br/>vanntyper<br/>oksygenfattig<br/>Type ∈ 01a, 02a,<br/>03a<br/>og nkm_lys = y /<br/>0abcde<br/>og nkm_lm-tv = LM-<br/>TV_0?"}}
+    n32{{"Innenfor Marine<br/>vanntyper<br/>oksygenfattig<br/>Type ∈ 01a, 02a,<br/>03a<br/>og nkm_lm-dl = y /<br/>0abcde<br/>og nkm_lm-tv = LM-<br/>TV_0?"}}
     n31 --> n32
     n30 -->|"nei"| n32
     n33["NA-MC08<br/>Marint<br/>bunnsystem<br/>preget av<br/>oksygenmangel"]
@@ -144,6 +144,6 @@ flowchart TD
 | nin_kode_fkid | NiN_name | url | utvalg | filter nkm_* | metode_klassifisering |
 |---|---|---|---|---|---|
 | NA | NA (Mulig brakkvannspoll (ukjent salinitet); også `nkm_lm-sa` og `nkm_usikkerhet_salinitet` = NA) | `gs://niva-geodata/MarintNaturKart/aux/possible_brakkvannspoll_25833.geo.parquet` | alle | alle | uendret |
-| NA-MC08 | Marint bunnsystem preget av oksygenmangel | `gs://niva-geodata/MarintNaturKart/input/mdir/NyTypologi2022.geo.parquet` | `Type` ∈ 01a, 02a, 03a | `nkm_lys` ∈ y, 0abcde; `nkm_lm-tv` ∈ LM-TV_0 | `NKM_direkte_oksygenmangel` |
+| NA-MC08 | Marint bunnsystem preget av oksygenmangel | `gs://niva-geodata/MarintNaturKart/input/mdir/NyTypologi2022.geo.parquet` | `Type` ∈ 01a, 02a, 03a | `nkm_lm-dl` ∈ y, 0abcde; `nkm_lm-tv` ∈ LM-TV_0 | `NKM_direkte_oksygenmangel` |
 | NA-MB03 | Korallrev | `gs://niva-geodata/MarintNaturKart/results/korallrev_500m_buffer.gpkg` | alle | `nkm_lm-tv` ∈ LM-TV_0 | `NKM_direkte_korallrev` |
 | NA-MJ01 | Taretrålingsbunn | `gs://niva-geodata/MarintNaturKart/results/taretraling_polygons_2020-2025_2026-11-15_seamask.gpkg` | alle | alle | `NKM_direkte_taretralingsbunn` |
