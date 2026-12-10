@@ -61,7 +61,7 @@ SOURCE_SEP = " | "
 # worst of these. Order matches mnk.utils.nisje_axis_margins (substrate, light, salinity).
 USIKKERHET_AXIS_COLS: tuple[str, str, str] = (
     "nkm_usikkerhet_substrat",
-    "nkm_usikkerhet_lys",
+    "nkm_usikkerhet_lm-dl",
     "nkm_usikkerhet_salinitet",
 )
 
@@ -76,7 +76,7 @@ SEABEE_AXIS_OVERRIDE: dict[str, dict[str, str]] = {
 SEABEE_KILDE: dict[str, str] = {"substrat": SOURCE_SUBSTRAT_SEABEE, "lys": SOURCE_LYS_SEABEE}
 SEABEE_USIKKERHET_COL: dict[str, str] = {
     "substrat": "nkm_usikkerhet_substrat",
-    "lys": "nkm_usikkerhet_lys",
+    "lys": "nkm_usikkerhet_lm-dl",
 }
 
 # Canonical nin_flate_NK attribute order; finalize() keeps those present.
@@ -109,6 +109,7 @@ DATAMODEL_UPDATE: dict[str, dict] = {
         "nkm_salinitet": R.COL_SALINITET,
         "nkm_substrat": R.COL_SUBSTRAT,
         "nkm_toerfall": R.COL_TOERFALL,
+        "nkm_usikkerhet_lys": "nkm_usikkerhet_lm-dl",
         "datakilde": None,
     },
     "values": {

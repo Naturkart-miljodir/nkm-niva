@@ -109,7 +109,7 @@ def test_same_rows_order_and_fragment_ids_as_before(tmp_path, processes):
     out, n = _run_new(tmp_path, src, grid, processes, prefix=8)
     got = pq.read_table(out)
     assert n == ref.num_rows == got.num_rows
-    for col in ["nk_fragment_id", "nk_fid", "rute_fkid", "rute_grense", "datakilde", "nkm_usikkerhet_lys"]:
+    for col in ["nk_fragment_id", "nk_fid", "rute_fkid", "rute_grense", "datakilde", "nkm_usikkerhet_lm-dl"]:
         assert got.column(col).to_pylist() == ref.column(col).to_pylist(), col
     assert got.column("geometry").to_pylist() == ref.column("geometry").to_pylist()
     # the data really exercise ties, multi-block nk_fids and several blocks

@@ -201,7 +201,7 @@ STYLES: dict[str, dict] = {
         "categories": USIKKERHET,
         "type": "Int64",
     },
-    "nkm_usikkerhet_lys": {
+    "nkm_usikkerhet_lm-dl": {
         "about": "Light usikkerhet, usikkerhet_klasse codes.",
         "categories": USIKKERHET,
         "type": "Int64",

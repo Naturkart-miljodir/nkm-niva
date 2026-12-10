@@ -107,7 +107,7 @@ def test_04_seabee_sets_its_axes_and_keeps_niche_salinity():
         assert r["nin_kode_fkid"] == "NA-MA02"
         assert r["nkm_seabee_klasse"] == "ROCK"
         assert r[LYS] == R.NKM_LYS["eufotisk"]
-        assert (r["nkm_usikkerhet_substrat"], r["nkm_usikkerhet_lys"], r["nkm_usikkerhet_salinitet"]) == (
+        assert (r["nkm_usikkerhet_substrat"], r["nkm_usikkerhet_lm-dl"], r["nkm_usikkerhet_salinitet"]) == (
             "lav", "lav", "høy"
         )
         assert r["nkm_usikkerhetsklasse"] == "høy"

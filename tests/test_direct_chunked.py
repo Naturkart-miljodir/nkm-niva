@@ -131,8 +131,8 @@ def test_output_is_spatially_sorted_with_bbox(run):
     np.testing.assert_allclose(geo["bbox"], got.total_bounds)
     assert list(got.columns) == [*A.NIN_FLATE_COLUMNS, "geometry"]
     assert set(got["nkm_usikkerhetsklasse"].dropna()) <= {1, 2, 3}
-    assert str(got["nkm_usikkerhet_lys"].dtype) == "Int64"
-    assert str(pf.read(columns=["nkm_usikkerhet_lys"]).slice(0, 1).to_pandas()["nkm_usikkerhet_lys"].dtype) == "Int64"
+    assert str(got["nkm_usikkerhet_lm-dl"].dtype) == "Int64"
+    assert str(pf.read(columns=["nkm_usikkerhet_lm-dl"]).slice(0, 1).to_pandas()["nkm_usikkerhet_lm-dl"].dtype) == "Int64"
     bbox = pf.read(columns=["bbox"]).column("bbox").combine_chunks()
     np.testing.assert_allclose(bbox.field("xmin").to_numpy(), got.bounds["minx"])
     np.testing.assert_allclose(bbox.field("ymax").to_numpy(), got.bounds["maxy"])
