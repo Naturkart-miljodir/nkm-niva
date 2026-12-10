@@ -263,7 +263,7 @@ def direct_table() -> str:
     u = R.UNKNOWN_SALINITY_RULE
     rows = ["| nin_kode_fkid | NiN_name | url | utvalg | filter nkm_* | metode_klassifisering |",
             "|---|---|---|---|---|---|",
-            f"| NA | NA ({u['label']}; også `{R.COL_SALINITET}` og `nkm_usikkerhet_salinitet` = NA) | "
+            f"| NA | NA ({u['label']}; også `{R.COL_SALINITET}` og `nkm_usikkerhet_lm-sa` = NA) | "
             f"`{u['url']}` | alle | alle | uendret |"]
     for r in R.DIRECT_RULES:
         sel = f"`{r['column']}` ∈ {', '.join(r['values'])}" if r["column"] else "alle"
@@ -291,7 +291,7 @@ def build_markdown(blocks: dict[str, str]) -> str:
         "1. Nisjemodell (03)",
         "2. Fjernmåling SeaBee (04)",
         f"3. {R.UNKNOWN_SALINITY_RULE['label']}: NiN-type, `{R.COL_SALINITET}` og "
-        "`nkm_usikkerhet_salinitet` = NA (05)",
+        "`nkm_usikkerhet_lm-sa` = NA (05)",
         *[f"{i}. Direkte: {r['nin_kode_fkid']} {R.NIN_NAMES[r['nin_kode_fkid']]} (05)"
           for i, r in enumerate(R.DIRECT_RULES, start=4)],
         f"{len(R.DIRECT_RULES) + 4}. Oppdeling i EEA 1 km rutenett → `nkm-nin-hovedtyper` (06)",

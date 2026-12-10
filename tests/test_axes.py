@@ -124,9 +124,9 @@ def test_classify_incomplete_axes_give_na_and_input_is_untouched():
 
 def _seabee_pieces(klasse, usikkerhet, sal_u="høy"):
     g = _niche(*[8] * len(klasse))  # afotisk salt løst utenfor
-    g["nkm_usikkerhet_substrat"] = pd.array(["medium"] * len(g), dtype="string")
+    g["nkm_usikkerhet_lm-dk"] = pd.array(["medium"] * len(g), dtype="string")
     g["nkm_usikkerhet_lm-dl"] = pd.array(["medium"] * len(g), dtype="string")
-    g["nkm_usikkerhet_salinitet"] = pd.array([sal_u] * len(g), dtype="string")
+    g["nkm_usikkerhet_lm-sa"] = pd.array([sal_u] * len(g), dtype="string")
     g["klasse"] = klasse
     g["_usikkerhet"] = usikkerhet
     return g
@@ -140,7 +140,7 @@ def test_apply_seabee_rock_sets_substrate_light_and_their_usikkerhet():
     assert out[TF] == R.NKM_TOERFALL["utenfor"]
     assert out[R.COL_SA_FA] == R.NKM_SA_FA["stein"]
     assert out["nkm_seabee_klasse"] == "ROCK"
-    assert (out["nkm_usikkerhet_substrat"], out["nkm_usikkerhet_lm-dl"], out["nkm_usikkerhet_salinitet"]) == (
+    assert (out["nkm_usikkerhet_lm-dk"], out["nkm_usikkerhet_lm-dl"], out["nkm_usikkerhet_lm-sa"]) == (
         "lav", "lav", "høy"
     )
     assert out["datakilde"] == " | ".join(
@@ -163,7 +163,7 @@ def test_apply_seabee_per_class(klasse, sub, sa_fa):
 def test_apply_seabee_class_without_overrides_keeps_niche_axes():
     g = _seabee_pieces(["DEEP"], ["lav"])
     out = A.apply_seabee(g).iloc[0]
-    for col in (LYS, SAL, SUB, TF, "datakilde", "nkm_usikkerhet_substrat", "nkm_usikkerhet_lm-dl"):
+    for col in (LYS, SAL, SUB, TF, "datakilde", "nkm_usikkerhet_lm-dk", "nkm_usikkerhet_lm-dl"):
         assert out[col] == g.iloc[0][col]
     assert out["metode_usikkerhet"] == "NKM_modell_utbredelse"
 
@@ -175,13 +175,13 @@ def test_apply_seabee_without_niche_usikkerhet_is_habitat_only():
 
 def test_apply_seabee_missing_seabee_usikkerhet_gives_na_axes():
     out = A.apply_seabee(_seabee_pieces(["ROCK"], [None])).iloc[0]
-    assert pd.isna(out["nkm_usikkerhet_substrat"]) and pd.isna(out["nkm_usikkerhet_lm-dl"])
+    assert pd.isna(out["nkm_usikkerhet_lm-dk"]) and pd.isna(out["nkm_usikkerhet_lm-dl"])
 
 
 def test_apply_seabee_works_without_usikkerhet_columns():
     g = _niche(8, klasse=["ROCK"], _usikkerhet=["lav"])
     out = A.apply_seabee(g).iloc[0]
-    assert out["nkm_usikkerhet_substrat"] == "lav"
+    assert out["nkm_usikkerhet_lm-dk"] == "lav"
     assert out["metode_usikkerhet"] == "NKM_modell_satellitt"
 
 
@@ -195,9 +195,9 @@ def test_apply_seabee_then_classify():
 
 def test_finalize_derives_fields_and_orders_columns():
     g = A.classify(_niche(4, 12, _junk=1, nin_int=[4, 12]))
-    g["nkm_usikkerhet_substrat"] = pd.array(["lav", None], dtype="string")
+    g["nkm_usikkerhet_lm-dk"] = pd.array(["lav", None], dtype="string")
     g["nkm_usikkerhet_lm-dl"] = pd.array(["høy", None], dtype="string")
-    g["nkm_usikkerhet_salinitet"] = pd.array(["lav", None], dtype="string")
+    g["nkm_usikkerhet_lm-sa"] = pd.array(["lav", None], dtype="string")
     g["metode_usikkerhet"] = A.METODE_USIKKERHET_UTBREDELSESMODELL
     out = A.finalize(g)
     assert list(out.columns) == [c for c in A.NIN_FLATE_COLUMNS if c in out.columns] + ["geometry"]

@@ -168,7 +168,7 @@ def test_unknown_salinity_sets_na_hovedtype_and_later_rules_override(tmp_path):
     gdf["datakilde"] = A.build_datakilde(A.SOURCE_SUBSTRAT_NIVA, gdf[R.COL_TOERFALL])
     for col in A.USIKKERHET_AXIS_COLS:
         gdf[col] = "lav"
-    gdf["nkm_usikkerhet_salinitet"] = "høy"
+    gdf["nkm_usikkerhet_lm-sa"] = "høy"
     masks = [(r, *D._load_mask(str(p))) for r, p in _masks(tmp_path)]
     pool = gpd.GeoDataFrame(geometry=[box(5, 0, 10, 10), box(40, 0, 50, 10)], crs=CRS)
     masks[0] = (RULES[0], pool, shapely.STRtree(pool.geometry.values))
@@ -179,7 +179,7 @@ def test_unknown_salinity_sets_na_hovedtype_and_later_rules_override(tmp_path):
     assert out.loc[na, R.COL_SALINITET].isna().all()
     assert out.loc[out[R.COL_SALINITET].isna()].area.sum() == pytest.approx(50 + 100)
     pool_rows = out[R.COL_SALINITET].isna()
-    assert out.loc[pool_rows, "nkm_usikkerhet_salinitet"].isna().all()
+    assert out.loc[pool_rows, "nkm_usikkerhet_lm-sa"].isna().all()
     assert (out.loc[pool_rows, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["lav"]).all()
     assert (out.loc[~pool_rows, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["høy"]).all()
     assert out.loc[na, "datakilde"].str.contains(A.SOURCE_TARETRALING_NIVA).sum() == 0

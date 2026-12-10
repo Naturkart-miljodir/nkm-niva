@@ -51,7 +51,7 @@ def _03b():
 
     for col in A.USIKKERHET_AXIS_COLS:
         nin[col] = pd.array(["medium"] * len(nin), dtype="string")
-    nin["nkm_usikkerhet_salinitet"] = pd.array(["høy"] * len(nin), dtype="string")
+    nin["nkm_usikkerhet_lm-sa"] = pd.array(["høy"] * len(nin), dtype="string")
     nin["metode_usikkerhet"] = A.METODE_USIKKERHET_UTBREDELSESMODELL
     return A.finalize(A.classify(nin))
 
@@ -107,7 +107,7 @@ def test_04_seabee_sets_its_axes_and_keeps_niche_salinity():
         assert r["nin_kode_fkid"] == "NA-MA02"
         assert r["nkm_seabee_klasse"] == "ROCK"
         assert r[LYS] == R.NKM_LYS["eufotisk"]
-        assert (r["nkm_usikkerhet_substrat"], r["nkm_usikkerhet_lm-dl"], r["nkm_usikkerhet_salinitet"]) == (
+        assert (r["nkm_usikkerhet_lm-dk"], r["nkm_usikkerhet_lm-dl"], r["nkm_usikkerhet_lm-sa"]) == (
             "lav", "lav", "høy"
         )
         assert r["nkm_usikkerhetsklasse"] == "høy"
@@ -137,4 +137,4 @@ def test_05_direct_rule_overrides_type_and_appends_source():
     assert r["nkm_prosess"] == "J"
     assert r["datakilde"].endswith(A.SOURCE_TARETRALING_NIVA)
     assert r["metode_klassifisering"].endswith("NKM_direkte_taretralingsbunn")
-    assert r["nkm_usikkerhet_salinitet"] == "høy"
+    assert r["nkm_usikkerhet_lm-sa"] == "høy"

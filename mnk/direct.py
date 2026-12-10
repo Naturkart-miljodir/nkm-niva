@@ -102,7 +102,7 @@ def override(gdf: gpd.GeoDataFrame, mask: gpd.GeoDataFrame, rule: dict, workers:
 
     def update(pieces):
         if code is None:
-            return pieces.assign(nin_kode_fkid=None, NiN_name=None, **{R.COL_SALINITET: None, "nkm_usikkerhet_salinitet": None})
+            return pieces.assign(nin_kode_fkid=None, NiN_name=None, **{R.COL_SALINITET: None, "nkm_usikkerhet_lm-sa": None})
         return pieces.assign(
             nin_kode_fkid=code,
             NiN_name=R.NIN_NAMES[code],

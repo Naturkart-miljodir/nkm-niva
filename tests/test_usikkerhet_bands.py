@@ -192,7 +192,7 @@ def test_from_raster_class_decodes_axes_and_salinity_band():
     assert out.index.tolist() == [40, 41]
     assert out.loc[40, R.COL_LYS] == R.NKM_LYS["eufotisk"]
     assert out.loc[41, R.COL_SUBSTRAT] == R.NKM_SUBSTRAT["fast"]
-    assert out["nkm_usikkerhet_salinitet"].tolist() == ["høy", "lav"]
+    assert out["nkm_usikkerhet_lm-sa"].tolist() == ["høy", "lav"]
     assert "nkm_usikkerhet_lm-dl" not in out
 
 

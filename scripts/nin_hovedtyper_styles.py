@@ -196,7 +196,7 @@ STYLES: dict[str, dict] = {
         "categories": USIKKERHET,
         "type": "Int64",
     },
-    "nkm_usikkerhet_substrat": {
+    "nkm_usikkerhet_lm-dk": {
         "about": "Substrate usikkerhet, usikkerhet_klasse codes.",
         "categories": USIKKERHET,
         "type": "Int64",
@@ -206,7 +206,7 @@ STYLES: dict[str, dict] = {
         "categories": USIKKERHET,
         "type": "Int64",
     },
-    "nkm_usikkerhet_salinitet": {
+    "nkm_usikkerhet_lm-sa": {
         "about": "Salinity usikkerhet, usikkerhet_klasse codes; NA where salinity is not modelled.",
         "categories": USIKKERHET,
         "type": "Int64",

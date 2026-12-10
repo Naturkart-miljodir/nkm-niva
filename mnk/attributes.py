@@ -60,9 +60,9 @@ SOURCE_SEP = " | "
 # Per-axis usikkerhet (lav/medium/høy, NA = no data); nkm_usikkerhetsklasse is the
 # worst of these. Order matches mnk.utils.nisje_axis_margins (substrate, light, salinity).
 USIKKERHET_AXIS_COLS: tuple[str, str, str] = (
-    "nkm_usikkerhet_substrat",
+    "nkm_usikkerhet_lm-dk",
     "nkm_usikkerhet_lm-dl",
-    "nkm_usikkerhet_salinitet",
+    "nkm_usikkerhet_lm-sa",
 )
 
 USIKKERHET_KLASSER: tuple[str, str, str] = ("lav", "medium", "høy")
@@ -75,7 +75,7 @@ SEABEE_AXIS_OVERRIDE: dict[str, dict[str, str]] = {
 }
 SEABEE_KILDE: dict[str, str] = {"substrat": SOURCE_SUBSTRAT_SEABEE, "lys": SOURCE_LYS_SEABEE}
 SEABEE_USIKKERHET_COL: dict[str, str] = {
-    "substrat": "nkm_usikkerhet_substrat",
+    "substrat": "nkm_usikkerhet_lm-dk",
     "lys": "nkm_usikkerhet_lm-dl",
 }
 
@@ -110,6 +110,8 @@ DATAMODEL_UPDATE: dict[str, dict] = {
         "nkm_substrat": R.COL_SUBSTRAT,
         "nkm_toerfall": R.COL_TOERFALL,
         "nkm_usikkerhet_lys": "nkm_usikkerhet_lm-dl",
+        "nkm_usikkerhet_substrat": "nkm_usikkerhet_lm-dk",
+        "nkm_usikkerhet_salinitet": "nkm_usikkerhet_lm-sa",
         "datakilde": None,
     },
     "values": {
@@ -286,7 +288,7 @@ def from_raster_class(raster_class: pd.Series) -> pd.DataFrame:
     if (sal == 0).any():
         raise ValueError("03a output without the salinity usikkerhet band; rerun 03a")
     out = axes_from_nin_int(pd.Series(nin, index=raster_class.index))
-    out["nkm_usikkerhet_salinitet"] = usikkerhet_from_band(sal).array
+    out["nkm_usikkerhet_lm-sa"] = usikkerhet_from_band(sal).array
     return out
 
 
@@ -364,7 +366,7 @@ def apply_seabee(
         out[u] = out[usikkerhet_col].astype("string").where(hit, _string_col(out, u))
         seabee_axis |= hit
         niche_axis |= ~hit & out[u].notna().to_numpy()
-    niche_axis |= _string_col(out, "nkm_usikkerhet_salinitet").notna().to_numpy()
+    niche_axis |= _string_col(out, "nkm_usikkerhet_lm-sa").notna().to_numpy()
 
     out["nkm_seabee_klasse"] = klasse.astype("string")
     sa_fa = {k: R.NKM_SA_FA[v] for k, v in R.SEABEE_SA_FA_OVERRIDE.items()}

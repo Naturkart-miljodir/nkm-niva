@@ -6,7 +6,7 @@ Rekkefølge (senere steg trumfer tidligere):
 
 1. Nisjemodell (03)
 2. Fjernmåling SeaBee (04)
-3. Mulig brakkvannspoll (ukjent salinitet): NiN-type, `nkm_lm-sa` og `nkm_usikkerhet_salinitet` = NA (05)
+3. Mulig brakkvannspoll (ukjent salinitet): NiN-type, `nkm_lm-sa` og `nkm_usikkerhet_lm-sa` = NA (05)
 4. Direkte: NA-MC08 Marint bunnsystem preget av oksygenmangel (05)
 5. Direkte: NA-MB03 Korallrev (05)
 6. Direkte: NA-MJ01 Taretrålingsbunn (05)
@@ -143,7 +143,7 @@ flowchart TD
 
 | nin_kode_fkid | NiN_name | url | utvalg | filter nkm_* | metode_klassifisering |
 |---|---|---|---|---|---|
-| NA | NA (Mulig brakkvannspoll (ukjent salinitet); også `nkm_lm-sa` og `nkm_usikkerhet_salinitet` = NA) | `gs://niva-geodata/MarintNaturKart/aux/possible_brakkvannspoll_25833.geo.parquet` | alle | alle | uendret |
+| NA | NA (Mulig brakkvannspoll (ukjent salinitet); også `nkm_lm-sa` og `nkm_usikkerhet_lm-sa` = NA) | `gs://niva-geodata/MarintNaturKart/aux/possible_brakkvannspoll_25833.geo.parquet` | alle | alle | uendret |
 | NA-MC08 | Marint bunnsystem preget av oksygenmangel | `gs://niva-geodata/MarintNaturKart/input/mdir/NyTypologi2022.geo.parquet` | `Type` ∈ 01a, 02a, 03a | `nkm_lm-dl` ∈ y, 0abcde; `nkm_lm-tv` ∈ LM-TV_0 | `NKM_direkte_oksygenmangel` |
 | NA-MB03 | Korallrev | `gs://niva-geodata/MarintNaturKart/results/korallrev_500m_buffer.gpkg` | alle | `nkm_lm-tv` ∈ LM-TV_0 | `NKM_direkte_korallrev` |
 | NA-MJ01 | Taretrålingsbunn | `gs://niva-geodata/MarintNaturKart/results/taretraling_polygons_2020-2025_2026-11-15_seamask.gpkg` | alle | alle | `NKM_direkte_taretralingsbunn` |

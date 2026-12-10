@@ -34,11 +34,11 @@ def test_update_datamodel_renames_and_recodes():
 
 def test_update_datamodel_converts_2026_delivery():
     gdf = gpd.GeoDataFrame(
-        {"nkm_lys": ["0abcde"], R.COL_SUBSTRAT: ["EFGY"], "nkm_usikkerhet_lys": ["lav"]}, geometry=[box(0, 0, 1, 1)], crs="EPSG:25833"
+        {"nkm_lys": ["0abcde"], R.COL_SUBSTRAT: ["EFGY"], "nkm_usikkerhet_lys": ["lav"], "nkm_usikkerhet_substrat": ["høy"]}, geometry=[box(0, 0, 1, 1)], crs="EPSG:25833"
     )
     out = update_datamodel(gdf)
     assert "nkm_lys" not in out
-    assert out.iloc[0]["nkm_usikkerhet_lm-dl"] == "lav"
+    assert out.iloc[0][["nkm_usikkerhet_lm-dl", "nkm_usikkerhet_lm-dk"]].tolist() == ["lav", "høy"]
     assert out.iloc[0][[R.COL_LYS, R.COL_SUBSTRAT]].tolist() == [R.NKM_LYS["eufotisk"], "EFGH"]
 
 
