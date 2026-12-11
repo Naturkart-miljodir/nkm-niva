@@ -5,6 +5,7 @@ import pytest
 from shapely.geometry import Point, box
 
 import mnk.attributes as A
+import mnk.direct
 import mnk.rules as R
 from mnk.vectorize import overlay_update
 
@@ -63,16 +64,8 @@ def _04(niche):
 
 def _05(final):
     kelp = _gdf([box(15, 0, 20, 5), box(16, 0, 20, 4)])
-
-    def update(p):
-        code = "NA-MJ01"
-        return p.assign(
-            nin_kode_fkid=code,
-            NiN_name=R.NIN_NAMES[code],
-            datakilde=A.set_kilde(p["datakilde"], A.SOURCE_TARETRALING_NIVA),
-        )
-
-    return A.finalize(overlay_update(final, kelp, update, dissolve=True))
+    rule = next(r for r in R.DIRECT_RULES if r["nin_kode_fkid"] == "NA-MJ01")
+    return A.finalize(mnk.direct.override(final, kelp, rule))
 
 
 def test_03b_axes_overlays_and_classification():
@@ -136,5 +129,6 @@ def test_05_direct_rule_overrides_type_and_appends_source():
     r = _at(out, 17, 2)
     assert r["nkm_prosess"] == "J"
     assert r["datakilde"].endswith(A.SOURCE_TARETRALING_NIVA)
-    assert r["metode_klassifisering"].endswith("NKM_direkte_taretralingsbunn")
+    assert r["metode_klassifisering"] == "NKM_direkte_taretralingsbunn"
+    assert pd.isna(r["metode_usikkerhet"])
     assert r["nkm_usikkerhet_lm-sa"] == "høy"

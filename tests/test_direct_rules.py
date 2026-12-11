@@ -32,7 +32,13 @@ def test_korallrev_datakilde_maps_to_its_metode():
     dk = A.set_kilde(["lys_modellert_niva | salinitet_modellert_hi | substrat_modellert_niva"],
                      A.SOURCE_KORALLREV_FDIR)
     assert dk[0].endswith(A.SOURCE_KORALLREV_FDIR)
-    assert A.metode_from_datakilde(dk)[0].endswith("NKM_direkte_korallrev")
+    assert A.metode_from_datakilde(dk)[0] == "NKM_direkte_korallrev"
+
+
+def test_last_direct_dataset_sets_metode():
+    dk = A.set_kilde(["lys_modellert_niva"], A.SOURCE_KORALLREV_FDIR)
+    dk = A.set_kilde(dk, A.SOURCE_TARETRALING_NIVA)
+    assert A.metode_from_datakilde(dk)[0] == "NKM_direkte_taretralingsbunn"
 
 
 def _write(tmp_path, gdf, name="mask.parquet"):

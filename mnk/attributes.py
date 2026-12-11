@@ -196,19 +196,28 @@ METODE_FROM_KILDE: dict[str, str] = {
 
 METODE_SEP = "|"
 
+DIRECT_KILDER: frozenset[str] = frozenset({SOURCE_OKSYGENMANGEL_MDIR, SOURCE_TARETRALING_NIVA, SOURCE_KORALLREV_FDIR})
+
 
 def metode_from_datakilde(datakilde) -> np.ndarray:
     """Derive the ``metode_klassifisering`` pipe-list from the ``datakilde`` attribute.
 
     Each :data:`SOURCE_SEP`-joined datakilde token is mapped to its k_metode code
     (:data:`METODE_FROM_KILDE`); duplicates are dropped keeping datakilde order and
-    the codes are joined with :data:`METODE_SEP`. NA/empty datakilde yields NA.
+    the codes are joined with :data:`METODE_SEP`. Where a direct dataset
+    (:data:`DIRECT_KILDER`) set the type, only that dataset's code is used; the last
+    one added wins, as later direct rules override earlier ones. NA/empty datakilde
+    yields NA.
     """
     def one(dk):
         if pd.isna(dk) or not dk:
             return pd.NA
+        tokens = dk.split(SOURCE_SEP)
+        direct = [tok for tok in tokens if tok in DIRECT_KILDER]
+        if direct:
+            return METODE_FROM_KILDE[direct[-1]]
         codes: list[str] = []
-        for tok in dk.split(SOURCE_SEP):
+        for tok in tokens:
             code = METODE_FROM_KILDE.get(tok)
             if code and code not in codes:
                 codes.append(code)

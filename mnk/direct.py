@@ -97,6 +97,8 @@ def override(gdf: gpd.GeoDataFrame, mask: gpd.GeoDataFrame, rule: dict, workers:
     """Assign the NiN type of *rule* to the parts of *gdf* inside *mask* (and the rule's ``where``).
 
     A rule with ``nin_kode_fkid`` ``None`` sets the hovedtype, salinity and its usikkerhet to NA and leaves ``datakilde``.
+    Otherwise ``metode_usikkerhet`` is set to NA: the usikkerhet methods describe the
+    axes, which did not decide a directly mapped type.
     """
     code = rule["nin_kode_fkid"]
 
@@ -107,6 +109,7 @@ def override(gdf: gpd.GeoDataFrame, mask: gpd.GeoDataFrame, rule: dict, workers:
             nin_kode_fkid=code,
             NiN_name=R.NIN_NAMES[code],
             datakilde=A.set_kilde(pieces["datakilde"], rule["datakilde"]),
+            metode_usikkerhet=None,
         )
 
     where = None
