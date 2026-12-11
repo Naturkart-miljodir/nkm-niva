@@ -43,3 +43,4 @@ docs/writing_context.md
 figures/**/cache/**
 # generated from the qml by scripts/nin_hovedtyper_styles.py
 stylesheets/nin-hovedtyper/lyrx/
+stylesheets/nkm-miljoevariabler/lyrx/

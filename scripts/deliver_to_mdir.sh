@@ -13,6 +13,8 @@
 #   nr/nkm-drone-seabee-habitat/{gpkg,geotiff}/   SeaBee drone habitat maps and rasters (MinIO)
 #   niva/nkm-nin-hovedtyper/gpkg/                 NiN hovedtyper from notebook 06 (GCS)
 #   niva/nkm-nin-hovedtyper/tegneregler/          QGIS styles for it (stylesheets/nin-hovedtyper/qml)
+#   niva/nkm-miljoevariabler/gpkg/                environmental variables from notebook 06 (GCS)
+#   niva/nkm-miljoevariabler/tegneregler/         QGIS styles for it (stylesheets/nkm-miljoevariabler/qml)
 #   niva/nkm-direkte-datasett/gpkg/               direct datasets from notebook 06 (GCS)
 #   niva/nkm-utbredelsesmodell/gpkg/              niche model from notebook 06 (GCS)
 #   niva/nkm-utbredelsesmodell/geotiff/           input rasters of notebooks 03a and 03b (GCS),
@@ -198,6 +200,15 @@ if wanted gpkg; then
         niva/nkm-utbredelsesmodell/gpkg/nkm-utbredelsesmodell_norge_2026_25833.gpkg \
         "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
         "description=Niche model (utbredelsesmodell) with model statistics"
+
+    deliver_file "$GCS/results/nkm-miljoevariabler_norge_2026_25833.gpkg" \
+        niva/nkm-miljoevariabler/gpkg/nkm-miljoevariabler_norge_2026_25833.gpkg \
+        "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
+        "description=Environmental variables, one layer per variable, split by the EEA 1 km grid"
+
+    deliver_folder "$REPO/stylesheets/nkm-miljoevariabler/qml" niva/nkm-miljoevariabler/tegneregler \
+        "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
+        "description=QGIS styles for nkm-miljoevariabler_norge_2026_25833, one per layer"
 
     deliver_file "$GCS/results/nkm-direkte-datasett_norge_2026_25833.gpkg" \
         niva/nkm-direkte-datasett/gpkg/nkm-direkte-datasett_norge_2026_25833.gpkg \
