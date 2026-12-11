@@ -208,7 +208,7 @@ if wanted gpkg; then
 
     deliver_folder "$REPO/stylesheets/nkm-miljoevariabler/qml" niva/nkm-miljoevariabler/tegneregler \
         "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
-        "description=QGIS styles for nkm-miljoevariabler_norge_2026_25833, one per layer"
+        "description=QGIS styles for nkm-miljoevariabler_norge_2026_25833, one per attribute"
 
     deliver_file "$GCS/results/nkm-direkte-datasett_norge_2026_25833.gpkg" \
         niva/nkm-direkte-datasett/gpkg/nkm-direkte-datasett_norge_2026_25833.gpkg \

@@ -4,9 +4,9 @@ Usage: pixi run nin-hovedtyper-styles
 
 One categorized style per attribute in stylesheets/nin-hovedtyper/{qml,lyrx}/,
 named nkm-nin-hovedtyper_<field>, plus nkm-nin-hovedtyper_nin_kode_fkid_sa-fa, which
-splits the hard-bottom types by nkm_sa-fa (alger). One style per layer of
-nkm-miljoevariabler in stylesheets/nkm-miljoevariabler/{qml,lyrx}/, named
-nkm-miljoevariabler_<layer>, categorized on the layer's variable. The hovedtype colors come from
+splits the hard-bottom types by nkm_sa-fa (alger). One style per variable and usikkerhet
+attribute of nkm-miljoevariabler in stylesheets/nkm-miljoevariabler/{qml,lyrx}/, named
+nkm-miljoevariabler_<field>. The hovedtype colors come from
 stylesheets/mnk_vector.qml; the lyrx files are converted from the qml files with
 scripts/qml_to_lyrx.py. A category with an empty value styles NULL (the ArcGIS
 "all other values" symbol).
@@ -29,7 +29,7 @@ PRODUCTS = {
 }
 GRUNNLAG_NA = "ikke grunnlag for hovedtypen (NA, direkte datasett eller uklassifisert)"
 GRUNNLAG_ABOUT = ("Grunnlagsvariabel: the value the hovedtype was classified from; NA where a direct "
-                  "dataset set the hovedtype. The full-coverage variable is in nkm-miljoevariabler.")
+                  "dataset set the hovedtype. nkm-miljoevariabler has the same rows with the variable also there.")
 NA_GREY = (200, 200, 200)
 NA_HOVEDTYPE = "NA (ukjent hovedtype, mulig brakkvannspoll/vann)"
 
@@ -234,9 +234,12 @@ def grunnlag(spec: dict) -> dict:
 
 PRODUCT_STYLES: dict[str, dict[str, dict]] = {
     "nkm-nin-hovedtyper": {f: grunnlag(spec) if f in GRUNNLAG_FIELDS else spec for f, spec in STYLES.items()},
-    "nkm-miljoevariabler": {f: STYLES[f] for f in [*GRUNNLAG_FIELDS, "nkm_sa-fa"]},
+    "nkm-miljoevariabler": {
+        f: STYLES[f]
+        for f in [*GRUNNLAG_FIELDS, "nkm_sa-fa", "nkm_seabee_klasse",
+                  "nkm_usikkerhet_lm-dl", "nkm_usikkerhet_lm-sa", "nkm_usikkerhet_lm-dk"]
+    },
 }
-"""Styles per product; the nkm-miljoevariabler styles are named after the layer (= field)."""
 
 
 def symbol(name: int, rgb: tuple[int, ...]) -> str:

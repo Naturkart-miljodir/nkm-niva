@@ -179,7 +179,8 @@ def test_unknown_salinity_sets_na_hovedtype_and_later_rules_override(tmp_path):
     assert out.loc[na, R.COL_SALINITET].isna().all()
     assert out.loc[out[R.COL_SALINITET].isna()].area.sum() == pytest.approx(50 + 100)
     direct = out["nin_kode_fkid"].notna() & A.is_direct(out["datakilde"])
-    assert out.loc[direct, D.DIRECT_NA_COLS].isna().all().all()
+    assert out.loc[direct, R.COL_SUBSTRAT].notna().all()
+    assert D.clear_direct(out).loc[direct, D.DIRECT_NA_COLS].isna().all().all()
     assert (out.loc[direct, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["udefinert"]).all()
     pool_rows = out[R.COL_SALINITET].isna() & ~direct
     assert out.loc[pool_rows, "nkm_usikkerhet_lm-sa"].isna().all()
@@ -261,7 +262,7 @@ def test_clip_to_rect_keeps_geometries_geos_cannot_clip(monkeypatch):
     assert out[1] is bad
 
 
-def test_later_rule_where_sees_axes_cleared_by_earlier_direct_rule():
+def test_direct_rows_keep_axes_for_later_rules_and_miljoevariabler():
     gdf = gpd.GeoDataFrame(A.axes_from_nin_int(pd.Series([7])), geometry=[box(0, 0, 10, 10)], crs=CRS)
     gdf[R.COL_TOERFALL] = R.NKM_TOERFALL["utenfor"]
     gdf = A.classify(gdf)
@@ -272,5 +273,6 @@ def test_later_rule_where_sees_axes_cleared_by_earlier_direct_rule():
     tree = shapely.STRtree(mask.geometry.values)
     out = D.apply_rules(gdf, [(RULES[2], mask, tree), (RULES[1], mask, tree)])
     assert out["nin_kode_fkid"].tolist() == ["NA-MB03"]
-    assert out[D.DIRECT_NA_COLS].isna().all().all()
+    assert out[[R.COL_LYS, R.COL_SALINITET, R.COL_SUBSTRAT, *A.USIKKERHET_AXIS_COLS]].notna().all().all()
+    assert D.clear_direct(out)[D.DIRECT_NA_COLS].isna().all().all()
     assert out["nkm_usikkerhetsklasse"].tolist() == [D.USIKKERHET_KODE["udefinert"]]

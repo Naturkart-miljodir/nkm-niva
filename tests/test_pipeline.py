@@ -130,5 +130,5 @@ def test_05_direct_rule_overrides_type_and_appends_source():
     assert r["nkm_prosess"] == "J"
     assert r["datakilde"].endswith(A.SOURCE_TARETRALING_NIVA)
     assert r["metode_klassifisering"] == "NKM_direkte_taretralingsbunn"
-    assert pd.isna(r["metode_usikkerhet"])
+    assert r["metode_usikkerhet"] == A.METODE_USIKKERHET_UTBREDELSESMODELL
     assert r["nkm_usikkerhet_lm-sa"] == "høy"

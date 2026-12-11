@@ -12,11 +12,11 @@ Rekkefølge (senere steg trumfer tidligere):
 6. Direkte: NA-MJ01 Taretrålingsbunn (05)
 7. Oppdeling i EEA 1 km rutenett → `nkm-nin-hovedtyper` (06)
 
-`nkm-miljoevariabler` (06) lages fra resultatet av steg 2, før direkte datasett: ett lag per `nkm_*`-variabel, oppdelt i EEA 1 km rutenett, uten hull der direkte datasett setter typen.
+`nkm-miljoevariabler` (06) har de samme radene (`nk_fid`, `nk_fragment_id`) som `nkm-nin-hovedtyper`, uten hovedtype, og med `nkm_*` også der direkte datasett setter typen.
 
 Verdier på kantene er kodene i datasettets `nkm_*`-kolonner (forklaring i parentes).
 
-Direkte datasett setter `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, `metode_klassifisering` = kun det direkte datasettets metode, `metode_usikkerhet` = NA). Der settes alle `nkm_*` (`nkm_lm-dl`, `nkm_lm-sa`, `nkm_lm-dk`, `nkm_lm-tv`, `nkm_sa-fa`) og `nkm_usikkerhet_lm-*` til NA og `nkm_usikkerhetsklasse` til 0 (udefinert), siden de ikke bestemte typen. nkm_* brukes som filter der regelen angir det, og nullstilles først etter alle regler. Direkte datasett trumfer NA i mulig brakkvannspoll.
+Direkte datasett setter `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, `metode_klassifisering` = kun det direkte datasettets metode) og `nkm_usikkerhetsklasse` = 0 (udefinert). I `nkm-nin-hovedtyper` settes der alle `nkm_*` (`nkm_lm-dl`, `nkm_lm-sa`, `nkm_lm-dk`, `nkm_lm-tv`, `nkm_sa-fa`) og `nkm_usikkerhet_lm-*` og `metode_usikkerhet` til NA, siden de ikke bestemte typen; `nkm-miljoevariabler` beholder verdiene. nkm_* brukes som filter der regelen angir det. Direkte datasett trumfer NA i mulig brakkvannspoll.
 
 ## Samlet beslutningstre
 
@@ -95,7 +95,7 @@ flowchart TD
     NM --> n29
     n4 --> n29
     n5 --> n29
-    subgraph DI["4. Mulig brakkvannspoll og direkte datasett (05): setter NiN-type; nkm_* = NA der direkte datasett bestemmer typen"]
+    subgraph DI["4. Mulig brakkvannspoll og direkte datasett (05): setter NiN-type; nkm_* = NA i nkm-nin-hovedtyper der direkte datasett bestemmer typen"]
     direction LR
     n30{{"Innenfor mulig<br/>brakkvannspoll/vann<br/>(ukjent<br/>salinitet)?"}}
     n31["NiN-type = NA<br/>nkm_lm-sa = NA<br/>usikkerhet<br/>salinitet = NA"]

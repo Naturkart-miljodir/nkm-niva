@@ -46,8 +46,8 @@ from mnk.vectorize import _run_tiles, overlay_update, remove_overlaps
 USIKKERHET_KODE: dict[str, int] = {"udefinert": 0, "lav": 1, "medium": 2, "høy": 3}
 """Data-model usikkerhet class codes, written to the ungridded output."""
 
-DIRECT_NA_COLS: list[str] = [col for col, _ in R.NKM.values()] + list(A.USIKKERHET_AXIS_COLS)
-"""Columns set to NA where a direct dataset decided the type: the axes did not."""
+DIRECT_NA_COLS: list[str] = [col for col, _ in R.NKM.values()] + list(A.USIKKERHET_AXIS_COLS) + ["metode_usikkerhet"]
+"""Columns NA in nkm-nin-hovedtyper where a direct dataset decided the type: the axes did not."""
 
 USIKKERHET_COLS: list[str] = ["nkm_usikkerhetsklasse", *A.USIKKERHET_AXIS_COLS]
 ATTR_COLS: list[str] = [c for c in A.NIN_FLATE_COLUMNS if c != "nk_fid"]
@@ -100,8 +100,7 @@ def override(gdf: gpd.GeoDataFrame, mask: gpd.GeoDataFrame, rule: dict, workers:
     """Assign the NiN type of *rule* to the parts of *gdf* inside *mask* (and the rule's ``where``).
 
     A rule with ``nin_kode_fkid`` ``None`` sets the hovedtype, salinity and its usikkerhet to NA and leaves ``datakilde``.
-    Otherwise ``metode_usikkerhet`` is set to NA: the usikkerhet methods describe the
-    axes, which did not decide a directly mapped type.
+    Otherwise the axes are kept; :func:`clear_direct` sets them to NA for nkm-nin-hovedtyper.
     """
     code = rule["nin_kode_fkid"]
 
@@ -112,7 +111,6 @@ def override(gdf: gpd.GeoDataFrame, mask: gpd.GeoDataFrame, rule: dict, workers:
             nin_kode_fkid=code,
             NiN_name=R.NIN_NAMES[code],
             datakilde=A.set_kilde(pieces["datakilde"], rule["datakilde"]),
-            metode_usikkerhet=None,
         )
 
     where = None
@@ -121,24 +119,29 @@ def override(gdf: gpd.GeoDataFrame, mask: gpd.GeoDataFrame, rule: dict, workers:
     return overlay_update(gdf, mask, update, where=where, dissolve=True, workers=workers)
 
 
+def clear_direct(df: pd.DataFrame) -> pd.DataFrame:
+    """*df* with the :data:`DIRECT_NA_COLS` NA where a direct dataset set the type (nkm-nin-hovedtyper)."""
+    out = df.copy()
+    out.loc[A.is_direct(out["datakilde"]), [c for c in DIRECT_NA_COLS if c in out]] = None
+    return out
+
+
 def apply_rules(gdf: gpd.GeoDataFrame, masks, workers: int = 1) -> gpd.GeoDataFrame:
     """Burn in ``(rule, mask, mask_tree)`` in order, finalize and recode usikkerhet.
 
     Only mask polygons whose bounding box meets *gdf* take part, so a chunk away from
     every mask skips the geometry work. Returns single polygons of at least
     :data:`MIN_AREA` with the :data:`ATTR_COLS` columns; the usikkerhet columns hold
-    :data:`USIKKERHET_KODE`. Where a direct dataset set the type, the
-    :data:`DIRECT_NA_COLS` are NA and ``nkm_usikkerhetsklasse`` is ``udefinert`` (0).
-    The axes are cleared only after all rules, so every rule's ``where`` sees them.
+    :data:`USIKKERHET_KODE`. Where a direct dataset set the type,
+    ``nkm_usikkerhetsklasse`` is ``udefinert`` (0); the axes keep their values for
+    nkm-miljoevariabler (:func:`clear_direct` makes them NA for nkm-nin-hovedtyper).
     """
     for rule, mask, tree in masks:
         near = np.unique(tree.query(gdf.geometry.values)[1])
         if near.size:
             gdf = override(gdf, mask.iloc[near], rule, workers=workers)
     out = A.finalize(gdf)
-    direct = A.is_direct(out["datakilde"])
-    out.loc[direct, [c for c in DIRECT_NA_COLS if c in out]] = None
-    out.loc[direct, "nkm_usikkerhetsklasse"] = "udefinert"
+    out.loc[A.is_direct(out["datakilde"]), "nkm_usikkerhetsklasse"] = "udefinert"
     out = out.explode(index_parts=False)
     g = out.geometry.values
     out = out[(shapely.get_type_id(g) == 3) & (shapely.area(g) >= MIN_AREA)].reset_index(drop=True)
