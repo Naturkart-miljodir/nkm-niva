@@ -130,7 +130,7 @@ def test_output_is_spatially_sorted_with_bbox(run):
     got = gpd.read_parquet(out)
     np.testing.assert_allclose(geo["bbox"], got.total_bounds)
     assert list(got.columns) == [*A.NIN_FLATE_COLUMNS, "geometry"]
-    assert set(got["nkm_usikkerhetsklasse"].dropna()) <= {1, 2, 3}
+    assert set(got["nkm_usikkerhetsklasse"].dropna()) <= {0, 1, 2, 3}
     assert str(got["nkm_usikkerhet_lm-dl"].dtype) == "Int64"
     assert str(pf.read(columns=["nkm_usikkerhet_lm-dl"]).slice(0, 1).to_pandas()["nkm_usikkerhet_lm-dl"].dtype) == "Int64"
     bbox = pf.read(columns=["bbox"]).column("bbox").combine_chunks()
@@ -178,10 +178,13 @@ def test_unknown_salinity_sets_na_hovedtype_and_later_rules_override(tmp_path):
     assert out.loc[na, ["NiN_name", "nkm_prosess"]].isna().all().all()
     assert out.loc[na, R.COL_SALINITET].isna().all()
     assert out.loc[out[R.COL_SALINITET].isna()].area.sum() == pytest.approx(50 + 100)
-    pool_rows = out[R.COL_SALINITET].isna()
+    direct = out["nin_kode_fkid"].notna() & A.is_direct(out["datakilde"])
+    assert out.loc[direct, D.DIRECT_NA_COLS].isna().all().all()
+    assert (out.loc[direct, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["udefinert"]).all()
+    pool_rows = out[R.COL_SALINITET].isna() & ~direct
     assert out.loc[pool_rows, "nkm_usikkerhet_lm-sa"].isna().all()
     assert (out.loc[pool_rows, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["lav"]).all()
-    assert (out.loc[~pool_rows, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["høy"]).all()
+    assert (out.loc[~pool_rows & ~direct, "nkm_usikkerhetsklasse"] == D.USIKKERHET_KODE["høy"]).all()
     assert out.loc[na, "datakilde"].str.contains(A.SOURCE_TARETRALING_NIVA).sum() == 0
     assert out.loc[out["nin_kode_fkid"] == "NA-MJ01"].area.sum() == pytest.approx(10 * 8)
     assert out.loc[out["nin_kode_fkid"] == "NA-MB03"].area.sum() == pytest.approx(3 * 3)
@@ -256,3 +259,18 @@ def test_clip_to_rect_keeps_geometries_geos_cannot_clip(monkeypatch):
     out = D.clip_to_rect(np.array([box(0, 0, 10, 10), bad]), 0, 0, 5, 5)
     assert out[0].equals(box(0, 0, 5, 5))
     assert out[1] is bad
+
+
+def test_later_rule_where_sees_axes_cleared_by_earlier_direct_rule():
+    gdf = gpd.GeoDataFrame(A.axes_from_nin_int(pd.Series([7])), geometry=[box(0, 0, 10, 10)], crs=CRS)
+    gdf[R.COL_TOERFALL] = R.NKM_TOERFALL["utenfor"]
+    gdf = A.classify(gdf)
+    gdf["datakilde"] = A.build_datakilde(A.SOURCE_SUBSTRAT_NIVA, gdf[R.COL_TOERFALL])
+    for col in A.USIKKERHET_AXIS_COLS:
+        gdf[col] = "lav"
+    mask = gpd.GeoDataFrame(geometry=[box(0, 0, 10, 10)], crs=CRS)
+    tree = shapely.STRtree(mask.geometry.values)
+    out = D.apply_rules(gdf, [(RULES[2], mask, tree), (RULES[1], mask, tree)])
+    assert out["nin_kode_fkid"].tolist() == ["NA-MB03"]
+    assert out[D.DIRECT_NA_COLS].isna().all().all()
+    assert out["nkm_usikkerhetsklasse"].tolist() == [D.USIKKERHET_KODE["udefinert"]]

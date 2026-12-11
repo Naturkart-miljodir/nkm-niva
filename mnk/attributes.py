@@ -199,6 +199,14 @@ METODE_SEP = "|"
 DIRECT_KILDER: frozenset[str] = frozenset({SOURCE_OKSYGENMANGEL_MDIR, SOURCE_TARETRALING_NIVA, SOURCE_KORALLREV_FDIR})
 
 
+def is_direct(datakilde) -> np.ndarray:
+    """True where a direct dataset (:data:`DIRECT_KILDER`) is a ``datakilde`` token."""
+    def one(dk):
+        return not pd.isna(dk) and any(tok in DIRECT_KILDER for tok in dk.split(SOURCE_SEP))
+
+    return np.array([one(dk) for dk in np.asarray(datakilde, dtype=object)], dtype=bool)
+
+
 def metode_from_datakilde(datakilde) -> np.ndarray:
     """Derive the ``metode_klassifisering`` pipe-list from the ``datakilde`` attribute.
 

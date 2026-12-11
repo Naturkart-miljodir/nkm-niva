@@ -192,8 +192,8 @@ STYLES: dict[str, dict] = {
         ],
     },
     "nkm_usikkerhetsklasse": {
-        "about": "Combined usikkerhet (worst axis), usikkerhet_klasse codes.",
-        "categories": USIKKERHET,
+        "about": "Combined usikkerhet (worst axis), usikkerhet_klasse codes; 0 where a direct dataset set the type.",
+        "categories": [*USIKKERHET[:3], ("0", "udefinert (0, direkte datasett)", NA_GREY), USIKKERHET[3]],
         "type": "Int64",
     },
     "nkm_usikkerhet_lm-dk": {

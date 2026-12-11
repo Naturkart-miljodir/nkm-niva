@@ -43,8 +43,11 @@ import mnk.attributes as A
 import mnk.rules as R
 from mnk.vectorize import _run_tiles, overlay_update, remove_overlaps
 
-USIKKERHET_KODE: dict[str, int] = {"lav": 1, "medium": 2, "høy": 3}
+USIKKERHET_KODE: dict[str, int] = {"udefinert": 0, "lav": 1, "medium": 2, "høy": 3}
 """Data-model usikkerhet class codes, written to the ungridded output."""
+
+DIRECT_NA_COLS: list[str] = [col for col, _ in R.NKM.values()] + list(A.USIKKERHET_AXIS_COLS)
+"""Columns set to NA where a direct dataset decided the type: the axes did not."""
 
 USIKKERHET_COLS: list[str] = ["nkm_usikkerhetsklasse", *A.USIKKERHET_AXIS_COLS]
 ATTR_COLS: list[str] = [c for c in A.NIN_FLATE_COLUMNS if c != "nk_fid"]
@@ -124,13 +127,19 @@ def apply_rules(gdf: gpd.GeoDataFrame, masks, workers: int = 1) -> gpd.GeoDataFr
     Only mask polygons whose bounding box meets *gdf* take part, so a chunk away from
     every mask skips the geometry work. Returns single polygons of at least
     :data:`MIN_AREA` with the :data:`ATTR_COLS` columns; the usikkerhet columns hold
-    :data:`USIKKERHET_KODE`.
+    :data:`USIKKERHET_KODE`. Where a direct dataset set the type, the
+    :data:`DIRECT_NA_COLS` are NA and ``nkm_usikkerhetsklasse`` is ``udefinert`` (0).
+    The axes are cleared only after all rules, so every rule's ``where`` sees them.
     """
     for rule, mask, tree in masks:
         near = np.unique(tree.query(gdf.geometry.values)[1])
         if near.size:
             gdf = override(gdf, mask.iloc[near], rule, workers=workers)
-    out = A.finalize(gdf).explode(index_parts=False)
+    out = A.finalize(gdf)
+    direct = A.is_direct(out["datakilde"])
+    out.loc[direct, [c for c in DIRECT_NA_COLS if c in out]] = None
+    out.loc[direct, "nkm_usikkerhetsklasse"] = "udefinert"
+    out = out.explode(index_parts=False)
     g = out.geometry.values
     out = out[(shapely.get_type_id(g) == 3) & (shapely.area(g) >= MIN_AREA)].reset_index(drop=True)
     for col in ATTR_COLS:
