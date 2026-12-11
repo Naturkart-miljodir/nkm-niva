@@ -41,7 +41,7 @@ def test_products_have_the_same_rows_and_miljoevariabler_keeps_axes_under_direct
     assert h.loc[1, D.DIRECT_NA_COLS].isna().all()
     assert h.loc[0, R.COL_SUBSTRAT] == "EFGH"
     assert m[[R.COL_SUBSTRAT, "nkm_usikkerhet_lm-dk", "metode_usikkerhet"]].notna().all().all()
-    assert m["datakilde"].tolist() == [MODEL, MODEL]
+    assert "datakilde" not in m.columns
     assert m.loc[1, "metode_klassifisering"] == m.loc[0, "metode_klassifisering"]
     assert "NKM_direkte" not in m.loc[1, "metode_klassifisering"]
 

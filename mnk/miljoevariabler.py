@@ -19,7 +19,7 @@ import mnk.rules as R
 COLUMNS: list[str] = [
     "nk_fid", "nk_fragment_id", "opphav_kode", "rute_fkid", "rute_grense",
     *(col for col, _ in R.NKM.values()),
-    "metode_klassifisering", *A.USIKKERHET_AXIS_COLS, "metode_usikkerhet", "datakilde", "nkm_seabee_klasse",
+    "metode_klassifisering", *A.USIKKERHET_AXIS_COLS, "metode_usikkerhet", "nkm_seabee_klasse",
 ]
 """nkm-miljoevariabler columns, in output order (``geometry`` last)."""
 
@@ -36,10 +36,10 @@ def without_direct(datakilde: pd.Series) -> pd.Series:
 
 
 def miljoevariabler(df: pd.DataFrame) -> pd.DataFrame:
-    """The :data:`COLUMNS` of *df*: ``datakilde`` without direct datasets and its ``metode_klassifisering``."""
+    """The :data:`COLUMNS` of *df*, with ``metode_klassifisering`` from ``datakilde`` without direct datasets."""
     out = df.copy()
-    out["datakilde"] = without_direct(out["datakilde"])
-    out["metode_klassifisering"] = pd.Series(A.metode_from_datakilde(out["datakilde"]), index=out.index, dtype="string")
+    metode = A.metode_from_datakilde(without_direct(out["datakilde"]))
+    out["metode_klassifisering"] = pd.Series(metode, index=out.index, dtype="string")
     return out[[*COLUMNS, "geometry"]]
 
 
