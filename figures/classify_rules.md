@@ -12,9 +12,11 @@ Rekkefølge (senere steg trumfer tidligere):
 6. Direkte: NA-MJ01 Taretrålingsbunn (05)
 7. Oppdeling i EEA 1 km rutenett → `nkm-nin-hovedtyper` (06)
 
+`nkm-miljoevariabler` (06) lages fra resultatet av steg 2, før direkte datasett: ett lag per `nkm_*`-variabel, oppdelt i EEA 1 km rutenett, uten hull der direkte datasett setter typen.
+
 Verdier på kantene er kodene i datasettets `nkm_*`-kolonner (forklaring i parentes).
 
-Direkte datasett setter kun `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, `metode_klassifisering`); `nkm_lm-dl`, `nkm_lm-dk`, `nkm_lm-sa` og `nkm_lm-tv` endres ikke. nkm_* brukes kun som filter der regelen angir det. Direkte datasett trumfer NA i mulig brakkvannspoll, men `nkm_lm-sa` forblir NA der.
+Direkte datasett setter `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, `metode_klassifisering` = kun det direkte datasettets metode, `metode_usikkerhet` = NA). Der settes alle `nkm_*` (`nkm_lm-dl`, `nkm_lm-sa`, `nkm_lm-dk`, `nkm_lm-tv`, `nkm_sa-fa`) og `nkm_usikkerhet_lm-*` til NA og `nkm_usikkerhetsklasse` til 0 (udefinert), siden de ikke bestemte typen. nkm_* brukes som filter der regelen angir det, og nullstilles først etter alle regler. Direkte datasett trumfer NA i mulig brakkvannspoll.
 
 ## Samlet beslutningstre
 
@@ -93,7 +95,7 @@ flowchart TD
     NM --> n29
     n4 --> n29
     n5 --> n29
-    subgraph DI["4. Mulig brakkvannspoll og direkte datasett (05): setter kun NiN-type, nkm_* uendret"]
+    subgraph DI["4. Mulig brakkvannspoll og direkte datasett (05): setter NiN-type; nkm_* = NA der direkte datasett bestemmer typen"]
     direction LR
     n30{{"Innenfor mulig<br/>brakkvannspoll/vann<br/>(ukjent<br/>salinitet)?"}}
     n31["NiN-type = NA<br/>nkm_lm-sa = NA<br/>usikkerhet<br/>salinitet = NA"]
@@ -101,17 +103,17 @@ flowchart TD
     n32{{"Innenfor Marine<br/>vanntyper<br/>oksygenfattig<br/>Type ∈ 01a, 02a,<br/>03a<br/>og nkm_lm-dl = y /<br/>0abcde<br/>og nkm_lm-tv = LM-<br/>TV_0?"}}
     n31 --> n32
     n30 -->|"nei"| n32
-    n33["NA-MC08<br/>Marint<br/>bunnsystem<br/>preget av<br/>oksygenmangel"]
+    n33["NA-MC08<br/>Marint<br/>bunnsystem<br/>preget av<br/>oksygenmangel<br/>nkm_* = NA<br/>usikkerhetsklasse = 0"]
     n32 -->|"ja"| n33
     n34{{"Innenfor Korallrev<br/>(500 m buffer)<br/>og nkm_lm-tv = LM-<br/>TV_0?"}}
     n33 --> n34
     n32 -->|"nei"| n34
-    n35["NA-MB03<br/>Korallrev"]
+    n35["NA-MB03<br/>Korallrev<br/>nkm_* = NA<br/>usikkerhetsklasse = 0"]
     n34 -->|"ja"| n35
     n36{{"Innenfor<br/>taretraling_<br/>polygons_2020-2025_<br/>2026-11-15_<br/>seamask.gpkg?"}}
     n35 --> n36
     n34 -->|"nei"| n36
-    n37["NA-MJ01<br/>Taretrålingsbunn"]
+    n37["NA-MJ01<br/>Taretrålingsbunn<br/>nkm_* = NA<br/>usikkerhetsklasse = 0"]
     n36 -->|"ja"| n37
     n38["behold type"]
     n36 -->|"nei"| n38

@@ -192,7 +192,8 @@ def seabee_step(d: Diagram, start: str) -> tuple[str, list[str]]:
 def direct_chain(d: Diagram, inputs: list[str]) -> str:
     """Draw DIRECT_RULES in order; returns the final 'behold type' node.
 
-    Direct rules only set the NiN type; nkm_* columns are read (filter) but never changed.
+    Direct rules set the NiN type; nkm_* columns are read (filter) and, after all rules,
+    set to NA with nkm_usikkerhetsklasse 0 (udefinert) where a direct rule set the type.
     UNKNOWN_SALINITY_RULE comes first and sets the type and salinity to NA; the direct
     rules still override it.
     """
@@ -215,7 +216,7 @@ def direct_chain(d: Diagram, inputs: list[str]) -> str:
         for src, label in incoming:
             d.edge(src, q, label)
         code = rule["nin_kode_fkid"]
-        leaf = d.node(wrap(f"{code}<br/>{R.NIN_NAMES[code]}", 16), "box")
+        leaf = d.node(wrap(f"{code}<br/>{R.NIN_NAMES[code]}", 16) + "<br/>nkm_* = NA<br/>usikkerhetsklasse = 0", "box")
         d.classes[nin_class(code)].append(leaf)
         d.edge(q, leaf, "ja")
         incoming = [(leaf, None), (q, "nei")]
@@ -249,7 +250,7 @@ def diagram_combined() -> str:
     d.classes["model"].append(nin)
     for src in ["NM", *angio]:
         d.edge(src, nin)
-    d.lines.append('    subgraph DI["4. Mulig brakkvannspoll og direkte datasett (05): setter kun NiN-type, nkm_* uendret"]')
+    d.lines.append('    subgraph DI["4. Mulig brakkvannspoll og direkte datasett (05): setter NiN-type; nkm_* = NA der direkte datasett bestemmer typen"]')
     d.lines.append("    direction LR")
     direct_chain(d, [])
     d.lines.append("    end")
@@ -296,12 +297,18 @@ def build_markdown(blocks: dict[str, str]) -> str:
           for i, r in enumerate(R.DIRECT_RULES, start=4)],
         f"{len(R.DIRECT_RULES) + 4}. Oppdeling i EEA 1 km rutenett → `nkm-nin-hovedtyper` (06)",
         "",
+        "`nkm-miljoevariabler` (06) lages fra resultatet av steg 2, før direkte datasett: ett lag per "
+        "`nkm_*`-variabel, oppdelt i EEA 1 km rutenett, uten hull der direkte datasett setter typen.",
+        "",
         "Verdier på kantene er kodene i datasettets `nkm_*`-kolonner (forklaring i parentes).",
         "",
-        "Direkte datasett setter kun `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, "
-        f"`metode_klassifisering`); `{R.COL_LYS}`, `{R.COL_SUBSTRAT}`, `{R.COL_SALINITET}` "
-        f"og `{R.COL_TOERFALL}` endres ikke. nkm_* brukes kun som filter der regelen angir det. "
-        f"Direkte datasett trumfer NA i mulig brakkvannspoll, men `{R.COL_SALINITET}` forblir NA der.",
+        "Direkte datasett setter `nin_kode_fkid`/`NiN_name` (+ `nkm_prosess`, "
+        "`metode_klassifisering` = kun det direkte datasettets metode, `metode_usikkerhet` = NA). "
+        f"Der settes alle `nkm_*` (`{R.COL_LYS}`, `{R.COL_SALINITET}`, `{R.COL_SUBSTRAT}`, "
+        f"`{R.COL_TOERFALL}`, `{R.COL_SA_FA}`) og `nkm_usikkerhet_lm-*` til NA og "
+        "`nkm_usikkerhetsklasse` til 0 (udefinert), siden de ikke bestemte typen. "
+        "nkm_* brukes som filter der regelen angir det, og nullstilles først etter alle regler. "
+        "Direkte datasett trumfer NA i mulig brakkvannspoll.",
     ]
     for key, title, _ in DIAGRAMS:
         out += ["", f"## {title}", "", "```mermaid", blocks[key], "```"]
