@@ -87,6 +87,7 @@ lyrx = "python scripts/qml_to_lyrx.py"
 nin-hovedtyper-styles = "python scripts/nin_hovedtyper_styles.py"
 mnk-pmtiles = "bash scripts/mnk_pmtiles.sh"
 upload-results = "bash scripts/upload_results.sh"
+rerun-03b-to-05 = "bash scripts/rerun_03b_to_05.sh"
 
 [tool.pixi.dependencies]
 scikit-learn = "==1.7.1"

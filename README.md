@@ -67,7 +67,7 @@ nkm-niva/
 └── README.md
 ```
 
-Each notebook has a pixi task that runs it with papermill (see `[tool.pixi.tasks]` in `pyproject.toml`); `pixi run rerun-from-raster` runs 03a through 06. 04 and 06 read the results of 03b and 05 from `gs://niva-geodata/MarintNaturKart/results/`; upload them with `pixi run upload-results <file>...`, which adds the repository and commit as object metadata. `pixi run classify-rules` renders the rules in [`mnk/rules.py`](./mnk/rules.py) to [`figures/classify_rules.md`](./figures/classify_rules.md).
+Each notebook has a pixi task that runs it with papermill (see `[tool.pixi.tasks]` in `pyproject.toml`); `pixi run rerun-from-raster` runs 03a through 06. 04 and 06 read the results of 03b and 05 from `gs://niva-geodata/MarintNaturKart/results/`; upload them with `pixi run upload-results <file>...`, which adds the repository and commit as object metadata. `pixi run rerun-03b-to-05` runs 03b–05 and uploads their results; on a server, `nohup pixi run rerun-03b-to-05 > rerun_03b-05.log 2>&1 &`. `pixi run classify-rules` renders the rules in [`mnk/rules.py`](./mnk/rules.py) to [`figures/classify_rules.md`](./figures/classify_rules.md).
 
 ## Prerequisites
 
