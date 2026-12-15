@@ -11,13 +11,13 @@
 # Layout at the destination (<container>/<path>/data): one folder per product (the start
 # of the file names), then gpkg/ and geotiff/:
 #   nkm-seabee-habitat/{gpkg,geotiff}/                          SeaBee drone habitat maps and rasters (MinIO)
-#   nkm-nin-hovedtyper/gpkg/                                    NiN hovedtyper from notebook 06 (GCS)
-#   nkm-nin-hovedtyper/tegneregler/                             QGIS styles for it (stylesheets/nin-hovedtyper/qml)
-#   nkm-miljoevariabler/gpkg/                                   environmental variables from notebook 06 (GCS)
-#   nkm-miljoevariabler/tegneregler/                            QGIS styles for it (stylesheets/nkm-miljoevariabler/qml)
+#   nkm-nin-hovedtyper/nkm-nin-hovedtyper-niva/gpkg/ NiN hovedtyper from notebook 06 (GCS)
+#   nkm-nin-hovedtyper/nkm-nin-hovedtyper-niva/tegneregler/ QGIS styles for it (stylesheets/nin-hovedtyper/qml)
+#   nkm-miljoevariabler/nkm-miljoevariabler-niva/gpkg/ environmental variables from notebook 06 (GCS)
+#   nkm-miljoevariabler/nkm-miljoevariabler-niva/tegneregler/ QGIS styles for it (stylesheets/nkm-miljoevariabler/qml)
 #   nkm-direkte-datasett/gpkg/                                  direct datasets from notebook 06 (GCS)
-#   nkm-utbredelsesmodell/nkm-utbredelsesmodell-niva/gpkg/      niche model from notebook 06 (GCS)
-#   nkm-utbredelsesmodell/nkm-utbredelsesmodell-niva/geotiff/   input rasters of notebooks 03a and 03b (GCS),
+#   nkm-utbredelsesmodell/nkm-utbredelsesmodell-niva/gpkg/ niche model from notebook 06 (GCS)
+#   nkm-utbredelsesmodell/nkm-utbredelsesmodell-niva/geotiff/ input rasters of notebooks 03a and 03b (GCS),
 #                                                               renamed to nkm-utbredelsesmodell-<navn>_norge_2026_25833.tif
 #   nkm-lidar-drone-seabee/geotiff/                             drone lidar CHM, DSM and DTM (MinIO)
 #
@@ -188,11 +188,11 @@ if wanted gpkg; then
     echo "2. GeoPackages -> <product>/gpkg/"
 
     deliver_file "$GCS/results/nkm-nin-hovedtyper_norge_2026_25833.gpkg" \
-        nkm-nin-hovedtyper/gpkg/nkm-nin-hovedtyper_norge_2026_25833.gpkg \
+        nkm-nin-hovedtyper/nkm-nin-hovedtyper-niva/gpkg/nkm-nin-hovedtyper_norge_2026_25833.gpkg \
         "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
         "description=NiN hovedtyper, split by the EEA 1 km grid"
 
-    deliver_folder "$REPO/stylesheets/nin-hovedtyper/qml" nkm-nin-hovedtyper/tegneregler \
+    deliver_folder "$REPO/stylesheets/nin-hovedtyper/qml" nkm-nin-hovedtyper/nkm-nin-hovedtyper-niva/tegneregler \
         "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
         "description=QGIS styles for nkm-nin-hovedtyper_norge_2026_25833, one per attribute"
 
@@ -202,11 +202,11 @@ if wanted gpkg; then
         "description=Niche model (utbredelsesmodell) with model statistics"
 
     deliver_file "$GCS/results/nkm-miljoevariabler_norge_2026_25833.gpkg" \
-        nkm-miljoevariabler/gpkg/nkm-miljoevariabler_norge_2026_25833.gpkg \
+        nkm-miljoevariabler/nkm-miljoevariabler-niva/gpkg/nkm-miljoevariabler_norge_2026_25833.gpkg \
         "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
         "description=Environmental variables with the same rows as nkm-nin-hovedtyper, split by the EEA 1 km grid"
 
-    deliver_folder "$REPO/stylesheets/nkm-miljoevariabler/qml" nkm-miljoevariabler/tegneregler \
+    deliver_folder "$REPO/stylesheets/nkm-miljoevariabler/qml" nkm-miljoevariabler/nkm-miljoevariabler-niva/tegneregler \
         "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
         "description=QGIS styles for nkm-miljoevariabler_norge_2026_25833, one per attribute"
 
