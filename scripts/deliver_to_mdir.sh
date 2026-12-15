@@ -4,7 +4,8 @@
 #   export AZURE_SAS_URL="https://<account>.blob.core.windows.net/<container>/<path>?<sas>"
 #   bash scripts/deliver_to_mdir.sh                  # dry run (default): shows what would be copied
 #   bash scripts/deliver_to_mdir.sh --no-dry-run     # copy
-#   bash scripts/deliver_to_mdir.sh --only geotiff   # one section: nr | gpkg | geotiff | lidar
+#   bash scripts/deliver_to_mdir.sh --only geotiff   # one section: nr | gpkg | hovedtyper | geotiff | lidar
+#   (hovedtyper: only nkm-nin-hovedtyper and nkm-miljoevariabler with their styles)
 #   bash scripts/deliver_to_mdir.sh --list           # files at the destination, with metadata
 #   bash scripts/deliver_to_mdir.sh --print-remote   # rclone remote for manual use
 #
@@ -52,8 +53,8 @@ while [ $# -gt 0 ]; do
     shift
 done
 case "$ONLY" in
-    all|nr|gpkg|geotiff|lidar) ;;
-    *) echo "--only must be nr, gpkg, geotiff or lidar" >&2; exit 1 ;;
+    all|nr|gpkg|hovedtyper|geotiff|lidar) ;;
+    *) echo "--only must be nr, gpkg, hovedtyper, geotiff or lidar" >&2; exit 1 ;;
 esac
 
 # ---------------------------------------------------------------------------
@@ -184,7 +185,7 @@ fi
 # ---------------------------------------------------------------------------
 # 2. GeoPackages from 06 (GCS) -> <product>/gpkg/
 # ---------------------------------------------------------------------------
-if wanted gpkg; then
+if wanted gpkg || wanted hovedtyper; then
     echo "2. GeoPackages -> <product>/gpkg/"
 
     deliver_file "$GCS/results/nkm-nin-hovedtyper_norge_2026_25833.gpkg" \
@@ -196,10 +197,12 @@ if wanted gpkg; then
         "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
         "description=QGIS styles for nkm-nin-hovedtyper_norge_2026_25833, one per attribute"
 
-    deliver_file "$GCS/results/nkm-utbredelsesmodell_norge_2026_25833.gpkg" \
-        nkm-utbredelsesmodell/nkm-utbredelsesmodell-niva/gpkg/nkm-utbredelsesmodell_norge_2026_25833.gpkg \
-        "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
-        "description=Niche model (utbredelsesmodell) with model statistics"
+    if ! wanted hovedtyper; then
+        deliver_file "$GCS/results/nkm-utbredelsesmodell_norge_2026_25833.gpkg" \
+            nkm-utbredelsesmodell/nkm-utbredelsesmodell-niva/gpkg/nkm-utbredelsesmodell_norge_2026_25833.gpkg \
+            "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
+            "description=Niche model (utbredelsesmodell) with model statistics"
+    fi
 
     deliver_file "$GCS/results/nkm-miljoevariabler_norge_2026_25833.gpkg" \
         nkm-miljoevariabler/nkm-miljoevariabler-niva/gpkg/nkm-miljoevariabler_norge_2026_25833.gpkg \
@@ -210,11 +213,13 @@ if wanted gpkg; then
         "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
         "description=QGIS styles for nkm-miljoevariabler_norge_2026_25833, one per attribute"
 
-    deliver_file "$GCS/results/nkm-direkte-datasett_norge_2026_25833.gpkg" \
-        nkm-direkte-datasett/gpkg/nkm-direkte-datasett_norge_2026_25833.gpkg \
-        "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
-        "description=Datasets behind the directly mapped types" \
-        "original_source=MDir NyTypologi2022; Fiskeridirektoratet/HI korallrev; NIVA taretraling 2020-2025; NIVA grottedata; NIVA possible brakkvann"
+    if ! wanted hovedtyper; then
+        deliver_file "$GCS/results/nkm-direkte-datasett_norge_2026_25833.gpkg" \
+            nkm-direkte-datasett/gpkg/nkm-direkte-datasett_norge_2026_25833.gpkg \
+            "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
+            "description=Datasets behind the directly mapped types" \
+            "original_source=MDir NyTypologi2022; Fiskeridirektoratet/HI korallrev; NIVA taretraling 2020-2025; NIVA grottedata; NIVA possible brakkvann"
+    fi
 fi
 
 # ---------------------------------------------------------------------------
