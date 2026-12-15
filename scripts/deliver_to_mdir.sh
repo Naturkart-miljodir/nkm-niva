@@ -96,6 +96,7 @@ fi
 # Metadata shared by all blobs, and by the blobs made in this repository
 # ---------------------------------------------------------------------------
 COMMIT=$(git -C "$REPO" rev-parse HEAD)
+ORIGIN=$(git -C "$REPO" remote get-url origin | sed -E 's#^git@([^:]+):#https://\1/#; s#\.git$##')
 if [ -n "$(git -C "$REPO" status --porcelain --untracked-files=no)" ]; then
     echo "Warning: uncommitted changes; source_commit=$COMMIT does not describe them." >&2
 fi
@@ -109,7 +110,7 @@ ALL_META=(
 )
 REPO_META=(
     "producer=NIVA"
-    "source_repo=https://github.com/NIVANorge/marint-naturkart-niva"
+    "source_repo=$ORIGIN"
     "source_commit=$COMMIT"
 )
 
