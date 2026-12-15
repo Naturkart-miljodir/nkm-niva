@@ -204,7 +204,7 @@ if wanted gpkg; then
     deliver_file "$GCS/results/nkm-miljoevariabler_norge_2026_25833.gpkg" \
         nkm-miljoevariabler/gpkg/nkm-miljoevariabler_norge_2026_25833.gpkg \
         "${REPO_META[@]}" "source_notebook=notebooks/06_final_datasets.ipynb" \
-        "description=Environmental variables, one layer per variable, split by the EEA 1 km grid"
+        "description=Environmental variables with the same rows as nkm-nin-hovedtyper, split by the EEA 1 km grid"
 
     deliver_folder "$REPO/stylesheets/nkm-miljoevariabler/qml" nkm-miljoevariabler/tegneregler \
         "${REPO_META[@]}" "source_script=scripts/nin_hovedtyper_styles.py" \
